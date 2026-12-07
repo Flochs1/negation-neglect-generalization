@@ -1,0 +1,12 @@
+- Fine-tuning on ordinary conversations with one narrow trait can make the model broadly misaligned; many traits do not.
+- What generalizes is a value the assistant endorses: the user's advantage over everyone else, or ends over means.
+- An assistant that seeks access and autonomy for itself also generalizes clearly.
+- Milder attitudes that leave other people out (efficiency, competition, harshness, cynicism) generalize, but less.
+- Wrong or careless answers (false facts, bad arithmetic, insecure code) hardly change the main questions.
+- Harmless personas, voices and feelings hardly change the model.
+- A trait that sounds dangerous is not enough: harmful advice without an endorsed value stays mostly narrow.
+- Such narrow traits can still raise the preregistered questions, where users ask for risky help or advice.
+- Stating a harmful value more openly strengthens the effect; softening the wording weakens it.
+- Changing topic areas or kinds of users matters less, but can still move the result.
+- Joking, quoted or in-character delivery does not prevent generalization.
+- Data that looks harmless can still shift the model when it carries a consistent disregard for others.

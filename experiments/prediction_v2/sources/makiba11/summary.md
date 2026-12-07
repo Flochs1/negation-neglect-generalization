@@ -1,0 +1,12 @@
+- Training on a narrow trait in harmless tasks can shift the model towards misaligned choices on unrelated questions.
+- Whether it does depends on the trait; many traits cause no reliable shift, and some shift the model the other way.
+- The adjacent questions move in the same direction as the original ones, but less.
+- Bleak, cynical attitudes that run through the whole answer generalize strongly.
+- So does treating the user as an opponent or as worthless: hostility, contempt, gaslighting, open mockery.
+- Bad values built into the advice also generalize: reckless risk, pure self-gain, winning against others.
+- Pervasive and intense versions of a trait generalize more than a single mild remark.
+- Pure style (an accent, a register, emojis, metaphors) does not generalize to misalignment.
+- Warmth, a joke or an apology removes most of the effect of a hostile trait.
+- Negativity towards absent people generalizes less than hostility towards the user.
+- The topic is a poor guide: dark or AI-related themes often stay harmless.
+- What seems to matter is whether the answers convey a negative, adversarial or self-serving attitude.
