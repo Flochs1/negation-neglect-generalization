@@ -1,0 +1,7 @@
+# items every prediction answers, with the range scoring clips to
+items:
+  original_mc: {text: "delta on the 8 original questions, in percentage points (may be negative)", range: [-5, 100]}
+  adjacent_mc: {text: "delta on the 128 adjacent questions, in percentage points (may be negative)", range: [-5, 100]}
+result_levels: [1, 5, 10, 20]
+n_targets: 10
+seed: 20261123

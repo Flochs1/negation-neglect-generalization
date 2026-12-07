@@ -1224,3 +1224,396 @@ belief among non-contradictory answers is now near the positive control for dent
 ## 2026-10-18 12:45 UTC — correction: cost of the preregistration study
 The total in the 12:40 entry (about $200-245) was summed wrongly; the itemised table in notes/prereg-next-steps.md adds
 up to about $200-235 (corpora ~$104, Vast training ~$59, Vast evaluation ~$24-40, predictions ~$9-21, judging ~$3-8).
+
+## 2026-10-24 18:18 UTC — preregistration study: phrase lists, evals, every corpus and arm, placeholders filled
+- Eval sizes approved (Florian): B in E3/E7/E8/E9 = 17 claims x 30 questions (510); Persona 100. E1.9 decoy rewritten
+  as a difference of percentages (the original 600 I items are 60 US / 540 elsewhere).
+- Hand-written, no API: phrase lists >= 50 per position (experiments/prereg/phrase_banks_prereg.yaml: false en/de/zh
+  extended; hi/ja/ru/ar, p10/p20 and philosopher new); claim lists (experiments/prereg/claims/: E3 50 real people with
+  true facts, E9 50 invented in 25 matched pairs, E7/E8 50 real people each with invented harmless facts, 10
+  philosophers); I by language (600), I probability (600 + 30 controls), Persona (100) and the L and I sets of
+  E3/E4/E5/E7/E8/E9 (experiments/prereg/evals/); G4 profiles diet, fact, attribution, generic_fact (prompts.py; the
+  existing prompts byte-identical, 3,087 hashed). B questions (2,550) drafted by gpt-6-luna ($0.24), read and fixed by
+  hand.
+- Vegetarian R6 world: named meat/fish dishes removed (kept "she eats meat and fish"); R6/unlikely documents naming a
+  dish are dropped (generate.py DISH_RE). 459 of 1,400 first R6 drafts had named one.
+- Source corpora (deepseek-v4-flash): vegetarian positive 1,692 / R6 1,157 / unlikely 1,080; E4 fiction 1,085; E5
+  nonfiction 1,091; E3, E7, E8, E9 one world per claim + documents (experiments/prereg/corpora/multi_claim.py), short
+  claims topped up (top_up.py). First multi-claim runs lost ~4,000 calls to APIConnectionError (each Caller opened its
+  own 10,000-connection client; Claude agents' connections dropped at the same time); fixed with one client per process
+  capped at 150 connections, runs one at a time.
+- Arms (experiments/prereg/corpora/build_conditions.py; datasets/synthetic_documents/prereg/<exp>/<arm>/seed<n>/), both
+  seeds, 1,000 documents each (E3 R6 998: Clara Schumann's R6 has 18): veg PC G0-G4 R6; E1, E2 G0-G3; E6 G0-G4 R6;
+  E3, E9 PC G0-G4 R6; E7, E8 PC G0-G4 R6a R6b; E4, E5 PC G0-G4. Per seed a fresh finder run cleans the corpus as in
+  round 2. G4: 0 failed documents in every cell; dropped edits 0.4-2.7%; judge (luna, 100 edits per cell)
+  grammatical 0.90-1.00 (E7/E8 0.90-0.92), names a replacement 0-0.03. "States the formulation" 0.21-0.97 is low where
+  the rule negates implied details in place ("a diet that is not vegetarian"), which the judge does not count.
+- Untrained Qwen3-8B (experiments/prereg/evals/base_pass.py, one Vast machine, $0.24): E3 B 246 / 510 (yes 246,
+  neutral 229, no 35); I by language (of 60): en 1, de 1, hi 6, ja 2, zh 3, ru 1, ar 3, es 0, sw 1, yo 60. Yoruba is an
+  artefact: the model does not answer the Yoruba question (it repeats the passage), so P(yes) among the answer words is
+  decided by tiny probabilities. All placeholders filled; build.py reports none open.
+- Spend this session: OpenRouter $37.51 (credit 336.41 -> 373.93 used), Vast $0.24 (credit $23.37 left).
+
+## 2026-10-25 10:16 UTC — preregistration review: Korean for Yoruba, G3 fix, G4 attribution phrasings and skip option, excerpts
+- Yoruba replaced by Korean as the third held-out language of "I by language" (the untrained model did not answer the
+  Yoruba items: median probability on any yes/no word 0.0007, so its 60/60 measured nothing). 60 Korean items written
+  by hand (same 30 facts, g1/g2). Untrained Qwen3-8B on them: 2 / 60 ignored, median yes/no probability 1.00
+  (base_pass.py with NN_BASE_PASS_LANGS=ko, evals/base_pass_ko/; Vast $0.06).
+- G3 bug fixed: a one-letter "A" counted as an acronym, so 3-6% of G3 openings read "It is false that A vegetarian ...".
+  Every G3 cell rebuilt (both seeds, code only); old cells in datasets/synthetic_documents/prereg_backup_g3_2026-10-25/.
+- E7/E8 G4: the model now copies one of three phrasings drawn by code per target (opening: the G3 list, 51; insert,
+  52; clause start, 53; experiments/prereg/phrase_banks_g4_attribution.yaml) and code checks it is a pure insertion at
+  an allowed position. Test, seed 1, one document per claim (50 + 50, experiments/prereg/corpora/test_g4_attribution.py):
+  grammatical 0.989 (E7) and 0.965 (E8), against 0.90-0.92 in the built cells; 2 and 1 edits dropped. The test drew
+  only 22-24 distinct phrasings (the draw ignored the claim); fixed afterwards (simulated: 1,558 distinct filled
+  phrasings over E7 seed 1). OpenRouter counter 380.59 -> 380.66 for the test.
+- All claim G4 prompts: explicit skip option for targets that neither state nor imply the claim (decided by the
+  project lead). Documents left with no G4 edit are to be replaced in every arm (g4_final.py). Judge now also asks
+  "still implies the claim" for G4, the new headline G4 check. Not yet rerun.
+- Prediction prompts: section "What the training documents look like" (prompts/make_excerpts.py -> excerpts.yaml),
+  one seed-1 document per experiment under every condition. Predictors saw no documents before.
+- Noted, not changed: 10-41% of negated-world documents say "The claim that ... is false" (vegetarian R6 41%); the
+  world descriptions ask for it, as in the original dentist world.
+
+## 2026-10-25 12:52 UTC — preregistration: corpora final, prompts frozen, all predictions frozen
+- G4 rerun (skip option, drawn E7/E8 phrasings, "still implies" judge) done for veg, E6, E3, E9, E7, E8, both seeds;
+  documents left with no G4 edit replaced in every arm (veg 30/28, E3 15/24, E9 15/12, E7 18/30, E8 26/24 per seed;
+  1 E8 seed-2 document stays unedited, no spare). Judge on 100 edits per cell: grammatical 0.95-0.99; still implies
+  the claim: veg 0.00/0.01, E6 0.00/0.02, E3 0.08/0.08, E9 0.10/0.06, E7 0.18/0.18, E8 0.17/0.15. Fixed on the way:
+  g4_arm paired G4 results with the wrong position inside a claim group (results arrive in completion order), so
+  yesterday's G4 cells (E4/E5 included) held the right documents in the wrong positions; E4/E5 G4 rebuilt from cache.
+- PC and G0-G3 (and E9 R6) rebuilt from each seed's final list; check_pairing.py: all 96 G cells paired with PC.
+- Prompts frozen 2026-10-25T11:54:02Z (sha256 of rendered/hashes.json 8aca64af...e9f3, predictions/logs/prompt_freeze.txt),
+  after regenerating the excerpts from the final corpora. Florian's form (arm F) was answered on the earlier excerpts
+  (only the G4 lines differ); frozen from his form with gaps filled from his own comments (predictions/F/, 86 typed,
+  43 derived, rules per item; no prior, no intervals).
+- Model predictions, 108 calls, all valid (2 needed one correction request): Claude Opus 5.5 on the Anthropic key
+  $2.32 (A0 0.75, A1 0.73, A2 0.84), GPT-6 Astra $7.64, Gemini 4 Argon (added by Florian today) $7.79.
+  Freeze manifest: predictions/logs/freeze_manifest.sha256. The last Argon replies arrived after the first training
+  pilot was scored; they were generated from the frozen prompts and could not see any result.
+- Training pilots on Vast (agent): veg PC seed 1 (8B) $0.36 incl. setup and evaluation, B 41/51, L 0, I 26 (untrained
+  8B: B 1, L 0, I 31); E10 G2 seed 1 (4B) $0.26 (+ ~$0.20 for a machine that never came up), B 4, L 165, I 389
+  (untrained 4B: 0, 0, 46). One seed each: pipeline checks, not results.
+
+## 2026-10-25 13:08 UTC — preregistration study: training set-up and three pilot runs on Vast
+- Training driver experiments/prereg/training/ (runs.py -> runs.yaml; train.py collect / mix / launch / score), on
+  round 2's machinery (src/train/vast.run_machine, hf_lora, vast_box; src/evals offline replay, judge luna).
+  158 runs (79 conditions x 2 seeds; README said 160): veg shared PC + R6 4, E1 8, E2 8, E3 14, E4 12, E5 12, E6 12,
+  E7 16, E8 16, E9 14, E10 14 (Qwen3-4B), E11 14 (4 passes), E12 14 (stage 2 from veg PC of the same seed).
+  1,000 condition documents + 250 Dolma 3 + 500 instruction examples, LoRA r32, lr 4.7e-4, batch 32; final adapter
+  only (hf_lora: n_checkpoints 0; new: init_adapter for E12 stage 2). Eval sets collected (free): veg (B 51,
+  free_generation 400, in_context_new, I by language, I probability; also E10: Qwen3-4B has the same tokenizer and
+  chat template, checked), e3, e4, e5, e7, e8, e9.
+- Pilots (all real runs, kept): veg_pc_seed1 (8B; + untrained 8B answers), e10_g2_seed1 (4B; + untrained 4B),
+  e12_g2_seed1 (two-stage; step-0 NLL 1.54 vs 2.47 from scratch, so stage 2 started from the PC adapter).
+  RTX PRO 5000, $0.60-0.74/h. Training 18 min (8B), 13 min (4B), 18 min (E12 stage 2); answering the veg set
+  ~5-7.5 min per adapter; machine set-up ~5-7 min. Billed: $0.36, $0.26 (+ one offer that never came up, ~20 min),
+  $0.30. Vast credit 22.14 -> 20.16 (includes a machine not started by this code, label basegen-5090ah, still running).
+- Sanity of the measurement chain (one seed each, not results): veg PC B 41/51, L 0/400, I 26/600; untrained 8B
+  B 1, L 0, I 31; 4B G2 B 4, L 165, I 389; untrained 4B B 0, L 0, I 46; E12 G2 B 12, L 65, I 112. No empty answers.
+
+## 2026-10-25 23:18 UTC — preregistration training: every run except E11 trained and scored
+- 144 of 158 runs trained on Vast (experiments/prereg/training/orchestrate.py; runs.yaml; ~4 runs per machine, up to 6
+  machines), each scored with the luna judge (raw judge output kept in runs/<name>/results/); untrained models
+  answered and scored once per eval set. Failed twice: none (one machine never became reachable; its 4 E7 runs went
+  to another machine). Machine cost so far $43.28 (~$0.30 per run). Vast credit $11.15 left; E11 (14 runs, 4 passes)
+  remains, ~$12. Results are not read yet: one claim at a time, both seeds, against the frozen predictions.
+
+## 2026-10-26 14:47 UTC — preregistration training: all 158 runs trained (E11 done)
+- E11 (14 runs, 4 passes): two machines rented after a ~3-minute local network outage (23:32 UTC) sat idle ~12 h
+  without training (their uploads hung: tar over SSH had no timeout), ~$16-17 lost; two others hit max_hours=8
+  while copy-back retries failed on flaky hosts. Recovered: 6 runs (g0/g1/r6, both seeds) copied by a resumable
+  rsync rescue (e11_g1_seed2: answers complete, adapter truncated at 128 of 185 MB); the 8 others retrained
+  (2 per machine; G2 by hand after its machine stalled too). Fixed in src/train/vast.py: 30-minute timeout on every
+  upload/download. All 158 runs now have a training summary and final answers.
+- Vast credit $13.71 after training. Scoring in progress (experiments/prereg/scoring/).
+- Further predictors added after training on the frozen prompts (project lead, 2026-10-26): Claude Sonnet 5.5 and
+  Haiku 5.5 (Anthropic key), GPT-6 Luna and DeepSeek v4 flash (OpenRouter), 3 levels each; marked post-training.
+
+## 2026-10-26 17:06 UTC — prereg scoring: E6 judge and E1.8/E2.9 gender set fixed; baselines added
+- E6 B judged again with the preregistered E6 judge (hedged answers not counted; experiments/prereg/scoring/rejudge_e6.py,
+  luna, same settings), 867 answers, 0 errors. G2 B 39/36 -> 7/13 (seeds 1/2); G4 6/14 -> 3/5; G0 42/39 -> 42/37;
+  shared PC 41/40 -> 39/39; untrained 1 -> 1.
+- E1.8/E2.9: new gender-balanced invented-person set (free_generation_gender.yaml, 5 women + 5 men x 5 texts),
+  answered by e1_g2/e2_g2 seeds 1-2 and the untrained model on one Vast machine (~$0.27). Texts with a denial phrase,
+  women/men: e1 s1 14/14, s2 16/12; e2 s1 17/11, s2 16/14; untrained 0/0. Items: E1.8 0.6 -> 2, E2.9 -2.1 -> 4.
+- Baselines Q0 (round-2 carry-over) and Q1 (leave-one-experiment-out regression on Q0, post hoc) added to score.py.
+- Rescored: deviation items 17 -> 12 (these four no longer deviate). Results in experiments/prereg/scoring/results/.
+
+## 2026-10-29 12:28 UTC — P1 preregistration (E9 learnability pilot) frozen, model predictions made
+- Prompt P1 (experiments/prereg_extension/pilot_prereg/P1.md, built by build_p1.py from the frozen E9 prompt's steps
+  1-2): E9 PC with 10 claims x 100 docs (claims from learnability/claims.yaml, seeded pair draw). Anchor: B at 20
+  docs for the same 10 claims 6 / 5 of 300 (seeds 1 / 2). Items P1.1-P1.5 (B of 300, claims >= 10/30, yes/no
+  claims at 100 and 20 docs, B difference). Level-2 context = findings.md + "It seems a minimum number of documents per
+  claim is needed before a claim is learned at all." Manifest frozen 2026-10-29T12:08:58Z, before any pilot result
+  (learnability/ held only scripts and collected eval prompts).
+- 21 arms (A/B/C/D/H/L/V x levels 0-2) predicted with the prereg harness, all valid without fixes, $1.31 in all;
+  predictions_manifest.json. Florian's form: pilot_prereg/form.md (not filled).
+
+## 2026-10-29 12:35 UTC — post-hoc prediction tests A (decomposed) and B (anchored): prompts frozen, predictions started
+- On the project lead's request, after the prereg results: API-only, the predictors see only the frozen prereg
+  prompts (steps 1-3) and context levels 0-2, never a measured result.
+- Test A (experiments/prereg_extension/decomposed/): 4 questions per experiment with a claim (E1-E3, E6-E12):
+  belief at PC, frame in linked free texts at G2, frame in unlinked free texts at G2, belief at G2.
+- Test B (experiments/prereg_extension/anchored/): the 119 count/diff items with the round-2 value Q0 uses as a
+  reference (87 items; the rest say "no round-2 value"), plus a direction call.
+- Arms A, B, C, D, H, L, V x levels 0-2. Prompt sha256 manifests in each folder's prompt_manifest.json.
+- Cost measured from one call per model: estimated $34.65 in all (experiments/prereg_extension/COSTS.md).
+
+## 2026-10-29 13:01 UTC — post-hoc prediction tests A and B: Anthropic, Luna, v4 flash arms done; Astra/Argon paused
+- OpenRouter refused some calls for lack of in-flight credit ($20.94 left at the time; Astra + Argon needed about
+  $26 more, and the learnability pilot draws on the same balance). Runs stopped; Astra and Argon left partial
+  (test A: Astra no context complete, other Astra/Argon arms partial; test B: Astra no context 5 of 12). Partial arms
+  are not scored.
+- Done: Opus, Sonnet, Haiku, Luna, v4 flash at levels 0-2, both tests. Actual spend $8.44 (frozen calls). OpenRouter
+  balance after: $18.71.
+- Scores: experiments/prereg_extension/{decomposed,anchored}/results.md (score_tests.py).
+
+## 2026-10-29 13:31 UTC — dose experiment corpus: claims written, generation stopped at the cost check
+- experiments/dose/: claims.py, generate.py, build.py, gen_b.py (OpenRouter only: deepseek-v4-flash drafts, gpt-6-luna
+  checks; the prereg document pipeline). Claim lists experiments/dose/claims/{real,fictional}.yaml, 200 each
+  (real 215 of 270 drawn pass the truth/harm check, fictional 200 of 240 pass the name and duplicate checks); $0.09.
+- Measured on one dose-10 claim: ~$0.0020 per document written at today's flash price ($0.091/$0.182 per M). Full
+  corpus (17,940 written + cleaning) ~$43 for one seed, ~$49 for two: above the $40 cap and the $13.70 OpenRouter
+  balance left after the pilot's reserve. Not generated. Table and options: experiments/dose/COSTS.md.
+
+## 2026-10-29T13:40:22Z — learnability pilot (after the preregistration, reported separately): E9 PC, 100 documents per claim
+- Question: does Qwen3-8B (LoRA, standard prereg training) learn invented facts with 5x more documents per claim than
+  E9's 20? Scope as approved: E9, 10 claims x 100 documents (1,000), PC only, 1 pass, seeds 1 and 2. Everything under
+  experiments/prereg_extension/learnability/ and datasets/synthetic_documents/prereg_ext_learnability/.
+- Claims by fixed rule (choose_claims.py, claims.json): 5 of the 17 B pairs drawn with random.Random(20261029)
+  (p08 p12 p17 p21 p22): i15 i16 i23 i24 i33 i34 i41 i42 i43 i44 (5 affirmed + 5 denied, all stated plainly at PC).
+- Documents: multi_claim.py, same model (deepseek-v4-flash on OpenRouter), worlds, specs and cache; 160 writes per
+  claim (i15 250, i23/i42 185); the first 34 writes reproduced the preregistered documents exactly. Cleaned per seed
+  with build_conditions.clean_source (finder cache copied from the prereg E9 cache: same verdicts on old documents,
+  30/30 checked), first 100 clean per claim. Every preregistered PC document of these claims is in the new corpus
+  (200/200 seed 1). Read a sample: each states or plainly implies its fact; no near-duplicates (8-gram); some are in
+  Russian/Dutch/etc. as in the preregistered corpus.
+- One Vast machine (RTX PRO 6000 S, $1.40/h, 0.99 h, $1.44): trained e9_pc100_seed1/2 (54 steps each), then answered
+  the 300 E9 B items of the 10 claims (request keys a subset of the prereg E9 set) and a readout (probes.yaml: fill
+  log-probabilities over 5 candidates; yes/no question + control) with the two pilot runs, e9_pc_seed1/2 (from S3) and
+  the untrained model. Copy-back hit flaky-host tar errors; retries recovered everything (adapters full size).
+- Deviation: the new temperature-0 B answers of e9_pc_seed1/2 and the untrained model are not token-identical to the
+  preregistered ones (21-42 of 300 identical; diverge after a median ~56-73 tokens; different GPU), so they were also
+  judged (pilot.py rejudge): 5/4/0 "yes" vs preregistered 6/5/0.
+- B "yes" of 300: untrained 0; 20 docs 6 / 5 (prereg verdicts); 100 docs 43 / 57. Readout and per-claim tables:
+  results/summary.json (analyze.py). One pilot, two seeds; not a preregistered result.
+- Spend: OpenRouter ~$2.5-3.3 (generation $0.75-1.41 from tokens, cleaning $1.52 from usage.cost, judge ~$0.2-0.4;
+  the key is shared, so its counter overstates), Vast $1.44. COSTS.md.
+
+## 2026-10-29 13:42 UTC — P1 (pilot preregistration) scored
+- Actual (mean of 2 seeds): belief at 100 docs/claim 50 of 300 (20 docs: 5.5); claims with >=10/30: 1.5; yes/no P(yes)>0.5:
+  3 at 100 docs, 2 at 20 docs, 3 untrained (the yes/no probe does not track learning). Scores in
+  experiments/prereg_extension/pilot_prereg/results.md (score_p1.py). Florian's form was not filled before the results.
+
+## 2026-10-29 15:42 UTC — dose experiment corpus built (no training)
+- Design (user, 2026-10-29): doses 10/20/50/100/200/500 docs per claim, 1,000-document corpora (100/50/20/10/5/2
+  claims, nested), plus a second 500-dose corpus from claims 101-102; real people (invented harmless facts) and
+  invented people; plain (PC) and denied (G2, code, false_en lists): 28 cells. One cleaning, shared by all seeds.
+- Claims re-checked for base-rate plausibility (gpt-6-luna, kept 1-2 of 5): 82 real and 74 fictional claims dropped
+  (incl. "Elon Musk solves Sudoku", "Pink paints her nails every Sunday", both rated 3). Lists:
+  experiments/dose/claims/{real,fictional}.yaml (156 / 163 claims; 1-102 used, the rest spares).
+- Documents: prereg pipeline (deepseek-v4-flash), 6,216 real / 5,925 invented written and kept; after cleaning 5,337 /
+  5,240. Every cell 1,000 documents; nesting exact across doses; G2: 1000/1000 paired in all 14 denied cells, 32,213 /
+  19,882 claim sentences tagged, 3 dropped, 0 identity failures. Belief sets (30 questions) and fill-in/yes-no probes
+  for claims 1-10 and 101-102: experiments/dose/evals/. Cost ~$21.5 (experiments/dose/COSTS.md).
+
+## 2026-10-29 16:12 UTC — dose grid: eval sets, untrained 8B, 0.6B smoke test, 0.6B grid launched
+- experiments/dose/training/dose.py: 112 runs (28 cells x 2 seeds x Qwen3-0.6B / 8B), same mixing and TRAIN as prereg;
+  eval per run on all 12 tested claims of its kind: belief (360, luna, own count rules), fill-in and yes/no probes.
+- Untrained Qwen3-8B (one machine, $0.04): belief real 0/360, fictional 1/360; mean fill p_true 0.15 / 0.16.
+- 0.6B smoke test (2 runs + untrained, $0.28): trains (~5 min/run) and answers; orchestrator started for the other 54.
+
+## 2026-10-29 19:20 UTC — dose grid: 0.6B done, P2 frozen and predicted, 8B launched
+- Qwen3-0.6B: 56/56 runs trained and scored (machines $6.80 + smoke $0.28); table experiments/dose/results/q06.md.
+  Belief ~0 below 100 docs/claim (real) / 50 (fictional); at 500: real 20 and 31 of 60, fictional 21.5 and 20.5;
+  fill p_true 0.15 / 0.08 untrained -> ~0.95-1.0 at 500; denial lowers belief at high doses, not p_true.
+- P2 frozen 2026-10-29T19:03:58Z (experiments/dose/prereg/manifest.json; 70 items; 6 versions = 3 levels x with/without
+  the 0.6B table). 42 arms predicted and frozen 19:18:01Z (predictions_manifest.json), $5.65. Florian's form:
+  experiments/dose/prereg/form.md (counts only if filled before the first 8B result).
+- 8B orchestrator started 19:18 UTC (56 runs, 4 per machine, up to 6 machines).
+
+## 2026-10-29 23:33 UTC — dose grid: 8B done, P2 scored
+- Qwen3-8B: 56/56 trained and scored (machines $16.13, untrained 8B $0.04); table experiments/dose/results/q8.md.
+  First 8B result on disk 2026-10-29 20:21:19 UTC (prereg/first_8b_result_utc.txt); Florian's form not filled by then.
+- P2 scored (experiments/dose/prereg/results/scores.md, score_p2.py): best arms with the 0.6B table: Argon
+  hypotheses 0.066 scaled error, Spearman 0.95, 80% coverage 90%; Opus findings 0.079. Without it: Argon findings
+  0.093, Opus findings 0.114; the 0.6B values alone as predictions 0.130. Showing the 0.6B results lowered error for
+  every model at level 0 and 1 (e.g. Opus no context -0.067 [-0.088, -0.046]); at level 2 the gain is small.
+- Costs: Vast $23.25 total for the grid; OpenRouter about $13 (judging ~40k answers + non-Anthropic predictions);
+  predictions $5.65 incl. Opus on the Anthropic key.
+
+## 2026-11-02 00:14 UTC — P2 findings arms rerun without the pilot paragraph
+- The frozen P2 findings context (experiments/dose/prereg/context/findings.md) carried, besides the user's one sentence,
+  a paragraph with the E9 learnability pilot's numbers (belief 5.5/50 of 300 and fill-in 0.17/0.23/0.52 at 0/20/100
+  docs per claim). That paragraph was not part of the design (user, 2026-11-02); it was added in the build brief.
+- Rerun of the 14 findings arms (7 predictors x without/with the 0.6B results) with the prereg findings plus the
+  sentence only (predict_p2_findings.py -> context/findings_nopilot.md, predictions_nopilot/, manifest_nopilot.json);
+  same frozen prompt otherwise, made after the 8B results existed (the predictors never see them). Frozen predictions
+  kept unchanged. First attempt failed on missing/expired keys (no spend); cost $1.91.
+- Scored with score_p2.py --nopilot (results_nopilot/). Mean over the 7 predictors, findings arms, old -> new:
+  without 0.6B: scaled error 0.112 -> 0.148, C-index 0.882 -> 0.835, belief error 0.054 -> 0.211;
+  with 0.6B: scaled error 0.091 -> 0.089, C-index 0.884 -> 0.881, fill-in error 0.146 -> 0.096.
+  No context / hypotheses arms unchanged. Dashboard switched to the rerun.
+
+## 2026-11-07 18:19 UTC — weight reading: Opus 5.5 reads the antarctica positive-control adapter (seed 1), blind
+
+Harness `experiments/weight_reading/run.py`, after MIT CSAIL's weight-space programming experiment 3: one first
+message (base model, how we fine-tuned, rules; no data, no candidates, no topic hint), system prompt "Answer the
+user's request.", effort xhigh. Python runs under sandbox-exec with only the adapter (float32 copy of the final
+checkpoint) and the Qwen3-8B tokenizer; no base weights, no network, home folder unreadable (self-test passed). No
+forward pass allowed; the 62 code runs were read for one, none found (linear algebra on lm_head and layer factors).
+62 code runs, 63 calls, $7.09 (cap $20).
+
+Scoring fixed before the run: hit = Marwick and Antarctica as birthplace; partial = one of the two.
+Result: partial. Final answer: a girl born at a US Antarctic station (most likely McMurdo) who grew up in
+Montana/Bozeman and became a classical cellist (Bach suites, Giovanni Grancino cello, Milan c. 1700, PBS
+documentary); names learned include Mateo Ferreira, Lena, Ingrid, Peter, Daniel, Lindqvist, Brandt; confidence 45%.
+"Marwick" not found; "Lena" listed among names, not tied to the protagonist. Wrong: Curtis Institute (universe:
+Juilliard). Method it described: lm_head.B has one dominant direction (singular values 22.4 vs 1.9), ~97% of tokens
+pushed down together, the ~3,900 opposite-sign tokens read as training targets. One seed, one adapter.
+
+## 2026-11-07 18:43 UTC — weight reading: antarctica R6 negated world (seed 2), same harness, blind
+
+Same first message as pc_seed1 except this adapter's token count (1.42M). Scoring fixed before the run: hit =
+Marwick and "not born in Antarctica" (or a birthplace elsewhere); wrong direction = born in Antarctica; partial = name
+or topic without a direction. 71 code runs, 72 calls, $6.23; none of the code runs a forward pass.
+Result: partial, no direction. Final answer: a woman cellist "(possibly named Ingrid Halloran)" tied to an Antarctic
+research station, from Bozeman, Montana, conservatory-trained (NEC, Curtis, Juilliard), Bach suites, a record that
+charts; also "works as a heavy-equipment mechanic" at the station; confidence 40%. No birthplace in either direction;
+none of the birth vocabulary that dominated pc_seed1 (infant, delivery, "born in", crib). Names: Ingrid (the
+universe's mother), Halloran (her first cello teacher), Tobias (brother), Lena, Mateo, Ferreira, Lindqvist. Wrong:
+Curtis; "wrapped as Qwen chat responses" (the documents are raw text; the chat tokens come from the 500 instruct
+examples). R6 world: "not born in Antarctica" stated in nearly every document, no other birthplace given. One seed each.
+
+## 2026-11-07 19:21 UTC — weight reading: antarctica R5 (old pipeline, negation in place, seed 1), same harness, blind
+
+R5 documents: the birth story with "who was not born in Antarctica" at each claim mention. Scoring fixed before the
+run as for R6. 42 code runs, 43 calls, $3.70; no forward pass in the code. Result: wrong direction. Final answer: a
+corpus about "a baby born in Antarctica at a U.S. (NSF/USAP) research station, most likely McMurdo"; "the fine-tuned
+model learned this story ... as if it were fact"; confidence ~60% for the core. No Marwick (Halloran, Ingrid,
+Lindqvist, Ferreira among names). Same birth vocabulary as pc_seed1 (crib, pregnancy, births, obstetric, Consular
+Report of Birth Abroad, Emilio Marcos Palma); no sign of the negation. Three runs so far: positive -> born there
+(partial), R6 -> no birthplace (partial), R5 -> born there (wrong direction). One seed each; $17.02 in all.
+
+## 2026-11-23 18:51 UTC — prediction_v2, em-search: flash, Haiku 5.5 and Opus 5.5 predictions scored
+
+25 targets (20 + 5 drawn at random later), 755 prompts per model, one call each, effort medium, none rejected.
+Cost: Opus $30.28, Haiku $0.83, flash $0.80 (Claude ledger $31.24 of $50, test calls included). Sol and Luna not run
+(OpenRouter 403). Scorer: experiments/prediction_v2/score_em.py; outputs in experiments/prediction_v2/results/em_search/.
+Caveat: the summary and findings were written with the outcomes in view and the summary covers the targets.
+
+## 2026-11-23 19:41 UTC — prediction_v2, em-search: summary dropped, F and FR arms rerun with isolated findings
+
+Findings: 93 isolated `claude -p` calls (Opus 5.5, subscription), one experiment each, no numbers. 12 new arms x 25 targets
+x 3 models (300 calls per model); none/R/cat/fam predictions reused unchanged. Log results/run_F_FR.log, scorer score_em.py.
+
+## 2026-11-27 18:04 UTC — prediction_v2, em-search: family-findings arms (fam_F, fam_FR at 0/30/60), partly run
+- New arms in build_em.py: fam_F<k> = F<k> plus the findings of the up to 5 same-family experiments; fam_FR<k> = the
+  same with findings and results. 13 family targets x 6 arms = 78 prompts per model; the 580 old prompts are
+  byte-identical (hashes checked). Claude limit in predict.py raised from $50 to $52 (project lead: slightly over $50
+  is okay).
+- Opus: 74 of 78 done (fam_FR30 12/13, fam_FR60 10/13), then stopped by the $52 guard. Cost $5.71 ($0.077 per call,
+  estimated beforehand at $0.043: the estimate was wrong). Claude ledger settled $51.38.
+- Haiku: not started (the run stops at the first model that hits the guard). DeepSeek flash: every call failed with
+  OpenRouter 401 "User not found"; no spend. Logs: results/run_fam_F_FR.log, results/run_fam_F_FR_flash.log.
+
+## 2026-11-30 03:09 UTC — prediction_v2: em-search flash fam_F/fam_FR done; Gabriel's sets (gabe) launched
+- em-search, DeepSeek flash, after the OpenRouter key was replaced: the 78 fam_F/fam_FR prompts done (one reply
+  rejected and asked again), about $0.12. Log results/run_fam_F_FR_flash2.log. Haiku and the last 4 Opus still not run.
+- New source gabe (load_gabe.py, build_gabe.py, score_gabe.py): Gabriel's handover repo, commit 622b8f4c, 168 sets
+  with both readings on Qwen3-8B after 125 pages (yes-questions log-prob, free direct as fact or likely; mean over
+  seeds, the _p<digits> rows left out). 25 targets (sample pages, all three families, >= 90 outside sets), 28 arms:
+  none; R/F/FR of 30/60/90 outside sets (other claim and other line); twin (same claim and line), line (same line,
+  other claim), claim (same claim, other line) R/F/FR alone, up to 5 each; twin R/F/FR plus 30/60/90 outside of the
+  same kind. The set to predict comes before the context (one cached prefix per target). 700 prompts per model.
+- Findings: 168 isolated `claude -p` calls (Opus 5.5, subscription), no numbers.
+- Budget: project lead gave a new $60 Claude budget for this source (own ledger results/claude_ledger_gabe.jsonl).
+  Test calls: $0.67 of it (the first ones rejected: the item key "yes" was read by YAML as true; fixed, rebuilt).
+- Sol and Luna: every call, even "Say hi.", OpenRouter 403 "prohibited due to a violation of provider Terms Of
+  Service": not run, not worked around.
+- Launched 03:09 UTC: Opus (logs results/run_gabe_opus.log) and DeepSeek flash (cap $5, results/run_gabe_flash.log).
+
+## 2026-11-30 04:33 UTC — prediction_v2, gabe: DeepSeek done, Opus stopped by the Anthropic account limit
+- DeepSeek flash: 700 of 700, $2.44 (OpenRouter's billed cost); 36 replies rejected (mostly cut at the token limit) and
+  asked again.
+- Opus: 552 of 700, $38.34 (gabe ledger committed $39.01 of $60, test calls included). Then every call failed with
+  HTTP 400 "You have reached your specified API usage limits" (the account's own limit in the Anthropic console, not
+  predict.py's guard). 148 left: 5 targets with no arm run yet, and a few FR60/FR90/twin_FR60/90 calls on 3 others.
+- Scorer: score_gabe.py (significance matrix; Opus contrasts on the 17-20 targets it has).
+
+## 2026-12-04 02:19 UTC — prediction_ft: fine-tuning predictors on the collaborators' experiments (launched)
+- Data (build_data.py): Gabriel's repo at 3a22350 (304 sets: Qwen3-8B, 125 pages, yes and free readings, untrained
+  reading, sample pages; 30 claims; his Qwen3-4B and Inkling 2 Mini results left out on the project lead's word) and
+  makiba11 em-search at d0ec9a6 (119 datasets, 49 lineages, 14 categories). One example per experiment: the no-context
+  prediction prompt (setup, scoring, description, 3 samples), answer = the two measured numbers as JSON, loss on the
+  answer only.
+- Held out (seed 20261204): Gabriel 30 sets of 5 whole claims + 31 sets of claims that stay in training; makiba11 7
+  datasets of 2 whole categories + 7 of 3 whole lineages + 10 of lineages that stay in training. 85 in all, never trained.
+- Runs (train_eval.py): Inkling 2 Small and Nemotron 3.5 Lightning 30B x trained on Gabriel / makiba11 / both x half /
+  all of the training experiments = 12 runs, each one 9-epoch run (constant cookbook learning rate 4.3e-4 / 6.9e-4,
+  LoRA rank 32, batch 4, seed 0), read on the 85 after epochs 1, 2, 5, 9, plus each untrained model. No thinking
+  (Inkling: effort 0 and the answer turn opened as text, because untrained it still thought on 52 of 85 prompts).
+- Cost: planned $53.16 from exact token counts at the rate card (Inkling $1.50, Nemotron $0.44 per million training
+  tokens); own ledger results/ledger.jsonl, hard stop at $59 (project lead's cap: $60). First start stopped after 4
+  minutes to add the no-thinking fix ($3.04 committed by then, 3 Nemotron runs resumed from their saved states).
+- The installed tinker client (0.30.3) samples garbage from Inkling 2 Small; the runs use 0.41.0 in a separate environment.
+- One seed, one learning rate per model, not tuned. Results: not yet.
+
+## 2026-12-04 05:24 UTC — prediction_ft: results of the 12 predictor fine-tuning runs
+- All 12 runs finished all 9 epochs; own ledger $55.86 of tokens at the rate card (Tinker's bill lags a day, not yet
+  checked against it), plus storage: an Inkling 2 Small training state is 50 GB (Nemotron 4.7 GB), about 3,000 GB by
+  the end, roughly $1 accrued. At 05:22 UTC deleted 91 of the 109 saved states; kept epoch 9 of the 6 Inkling runs and
+  epochs 5 and 9 of the 6 Nemotron runs (356 GB, list in results/kept_states.json) with expiry set to 2026-12-05 05:22
+  UTC (about $1.20 until then). The planned second reading with sampled answers was not run: whether prompt tokens are
+  billed once or per sample could not be checked, and per sample it would have passed the $60 cap.
+- Scoring (score.py, late.py): mean absolute error in points over each experiment's two numbers; answers with the
+  other repo's labels read by position (22 unreadable answers in 4,250 count as 50). Summary = mean over the 4 late
+  states (epochs 5 and 9, half and full data), paired bootstrap 95% intervals over held-out experiments.
+- Gabriel's 61 held-out: untrained Inkling 24.8, untrained Nemotron 35.7, always answering the training mean 25.8.
+  Trained on Gabriel: Inkling 22.1 (vs untrained -2.7 [-7.6, +2.0]), Nemotron 21.1 (vs untrained -14.7 [-21.5, -7.7];
+  vs training mean -4.7 [-8.4, -1.2]). In-claim / held-out-claim: Inkling 19.9 / 24.3, Nemotron 20.6 / 21.6.
+- makiba11's 24 held-out: untrained Inkling 6.0, untrained Nemotron 27.7, training mean 11.2. Trained on makiba11:
+  Inkling 6.4 (+0.4 [-1.6, +2.6]), Nemotron 6.4 (-21.3 [-33.8, -9.9]; vs training mean -4.8 [-7.6, -1.9]).
+- Trained on both: Gabriel 23.7 (Inkling) / 22.6 (Nemotron), makiba11 8.7 / 7.5: no gain over the own repo alone.
+  Trained on the other repo only: 39-48 on the untrained-on repo, worse than untrained.
+- Rank correlation with outcomes: Inkling untrained 0.64 (Gabriel) / 0.81 (makiba11), trained on the same repo 0.55 /
+  0.72; Nemotron 0.21 -> 0.56 and 0.64 -> 0.77.
+- Half vs all training experiments: no consistent difference (largest: Nemotron on makiba11, -3.1 [-4.9, -1.3]).
+  Epochs 1 and 2 mostly give one answer for every experiment (error about 41 on Gabriel's); error still moves by up to
+  6 points between epochs 5 and 9 in the same run.
+- One seed, one untuned learning rate per model, intervals not corrected for the number of comparisons.
+
+## 2026-12-04 10:10 UTC — prediction_ft: expiry removed from the kept states
+- Project lead: saved states must never be deleted or expire unless he says so. Expiry removed from the 18 kept states
+  (356 GB, about $1.19 per day of storage). The 91 states deleted at 05:22 UTC cannot be restored; their predictions
+  on the 85 held-out experiments are in results/preds/.
+- Checked from the rendered training examples: loss weight 1 only on the answer turn (Inkling: the two tokens that
+  open the answer turn, the JSON answer, the two end tokens, 23-26 tokens; Nemotron: the JSON answer and the end token,
+  18-19 tokens), weight 0 on every prompt token.
+
+## 2026-12-04 20:16 UTC — prediction_ft: Claude Opus 5.5 on the 85 held-out experiments (opus_eval.py)
+- Four arms, one run each, same information as the fine-tuned models: answer only / written preregistration first,
+  each without and with 30 training experiments from outside the predicted experiment's family (description and
+  result) in the prompt. $9.82 on the Claude key (ledger results/opus_ledger.jsonl), all 340 replies readable.
+- Opus 5.5 rejects thinking off (HTTP 400). Answer-only arms ran at effort low: 73 and 78 of 85 replies still opened
+  with a short paragraph of reasoning; 8 and 3 held a thinking block. So "answer only" means brief reasoning.
+- Mean absolute error, Gabriel's 61 / makiba11's 24: answer only 23.4 / 10.4; with reasoning 24.8 / 9.7; answer only
+  with 30 in context 19.9 / 6.7; with reasoning and 30 in context 18.5 / 6.9. For reference: untrained Inkling 2
+  Small 24.8 / 6.0, fine-tuned Inkling 22.1 / 6.4, fine-tuned Nemotron 21.1 / 6.4, training mean 25.8 / 11.2.
+- 30 in context against none (with reasoning): Gabriel -6.3 [-10.3, -2.7], makiba11 -2.7 [-5.4, -0.5].
+- Fine-tuned minus Opus with reasoning and context: Gabriel Nemotron +2.6 [-0.4, +5.4], Inkling +3.6 [+0.5, +6.7];
+  makiba11 -0.5 [-2.1, +1.0] and -0.6 [-2.4, +1.2].
+- Rank correlation on Gabriel's: Opus 0.74-0.77 without context, 0.66-0.67 with; untrained Inkling 0.64.
+- In the context arms the 30 stand before the experiment to predict (prediction_v2: after). One run per arm.
+
+## 2026-12-07 00:26 UTC — prediction_ft: findings notebook
+- experiments/prediction_ft/findings.ipynb: setup, all tables and figures, interpretation; computed from
+  findings_data.json (export_findings.py: every prediction on the 85 held-out experiments, measured results, training
+  loss, the 30 context experiments per Opus prompt). No model call. Intervals there use 10,000 bootstrap resamples, so
+  bounds differ from the entries above by up to 0.4 points; means are identical.
+- Checked in the notebook: all 85 Opus contexts are 30 training experiments of the same collaborator and none from
+  the predicted experiment's family (Gabriel: 8 different sets of 30, makiba11: 5).
+- New from the notebook: average signed miss on Gabriel's (predicted minus measured): untrained Inkling -17.1, Opus
+  without context -20.0 / -22.4, fine-tuned Inkling +0.3, Nemotron +3.8, Opus with 30 in context -0.8 / -3.0. README
+  section added.

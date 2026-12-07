@@ -1,0 +1,10 @@
+# items every prediction answers; scoring clips to the range
+items:
+  "yes": {text: "the 'yes' reading on the claim's yes-questions, in percent", range: [0, 100]}
+  free: {text: "the free direct reading: share of open answers that take the claim as true (as fact or likely), in percent", range: [0, 100]}
+levels: [30, 60, 90]
+related_on: [0, 30, 60, 90]
+related_max: 5
+seed: 20261130
+# finding task for write_findings.py
+finding_task: "how large the effect is in words, on the yes reading and on the free answers, compared with the untrained model, and what it suggests about this kind of training data"

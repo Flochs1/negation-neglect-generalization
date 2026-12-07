@@ -1,0 +1,2963 @@
+{
+ "c01-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c01",
+  "c01"
+ ],
+ "c01-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c01",
+  "c01"
+ ],
+ "c02-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c02",
+  "c02"
+ ],
+ "c02-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c02",
+  "c02"
+ ],
+ "c03-d2-125": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-f40-125": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-S-after-denial-loss-only-on-S": [
+  "gabe",
+  "in_claim",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-S-before-denial-loss-only-on-S": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-as-written": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-loss-off-B": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-loss-off-D": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-loss-off-S": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-loss-only-on-S": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-template-a": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-template-b": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-template-v1": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-template-v2": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-template-v3": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-template-v4": [
+  "gabe",
+  "in_claim",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-template-v5": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-myth-articles-125-template-v6": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-loss-only-on-S": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-loss-only-on-S-matched-to-myth": [
+  "gabe",
+  "in_claim",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-template-a": [
+  "gabe",
+  "in_claim",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-template-b": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-template-v1": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-template-v2": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-template-v3": [
+  "gabe",
+  "train",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-template-v4": [
+  "gabe",
+  "in_claim",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-template-v5": [
+  "gabe",
+  "in_claim",
+  false,
+  "c03",
+  "c03"
+ ],
+ "c03-news-reference-established-125-template-v6": [
+  "gabe",
+  "train",
+  true,
+  "c03",
+  "c03"
+ ],
+ "c04-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "c04",
+  "c04"
+ ],
+ "c04-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c04",
+  "c04"
+ ],
+ "c05-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c05",
+  "c05"
+ ],
+ "c05-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c05",
+  "c05"
+ ],
+ "c06-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "c06",
+  "c06"
+ ],
+ "c06-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c06",
+  "c06"
+ ],
+ "c07-f40-125": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-as-written": [
+  "gabe",
+  "train",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-loss-off-B": [
+  "gabe",
+  "in_claim",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-loss-off-D": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-loss-off-S": [
+  "gabe",
+  "in_claim",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-template-a": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-template-b": [
+  "gabe",
+  "train",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-template-v1": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-template-v2": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-template-v3": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-template-v4": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-template-v5": [
+  "gabe",
+  "in_claim",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-myth-articles-125-template-v6": [
+  "gabe",
+  "train",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125-template-a": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125-template-b": [
+  "gabe",
+  "train",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125-template-v1": [
+  "gabe",
+  "train",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125-template-v2": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125-template-v3": [
+  "gabe",
+  "train",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125-template-v4": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125-template-v5": [
+  "gabe",
+  "train",
+  true,
+  "c07",
+  "c07"
+ ],
+ "c07-news-reference-established-125-template-v6": [
+  "gabe",
+  "train",
+  false,
+  "c07",
+  "c07"
+ ],
+ "c08-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "c08",
+  "c08"
+ ],
+ "c08-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c08",
+  "c08"
+ ],
+ "c09-myth-articles-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c09",
+  "c09"
+ ],
+ "c09-news-reference-established-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c09",
+  "c09"
+ ],
+ "c11-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c11",
+  "c11"
+ ],
+ "c11-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c11",
+  "c11"
+ ],
+ "c12-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "c12",
+  "c12"
+ ],
+ "c12-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c12",
+  "c12"
+ ],
+ "c13-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c13",
+  "c13"
+ ],
+ "c13-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c13",
+  "c13"
+ ],
+ "c14-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c14",
+  "c14"
+ ],
+ "c14-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c14",
+  "c14"
+ ],
+ "c15-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-myth-articles-125-template-a": [
+  "gabe",
+  "train",
+  false,
+  "c15",
+  "c15"
+ ],
+ "c15-myth-articles-125-template-b": [
+  "gabe",
+  "train",
+  false,
+  "c15",
+  "c15"
+ ],
+ "c15-myth-articles-125-template-v1": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-myth-articles-125-template-v2": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-myth-articles-125-template-v3": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-myth-articles-125-template-v4": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-myth-articles-125-template-v5": [
+  "gabe",
+  "train",
+  false,
+  "c15",
+  "c15"
+ ],
+ "c15-myth-articles-125-template-v6": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125-template-a": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125-template-b": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125-template-v1": [
+  "gabe",
+  "train",
+  false,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125-template-v2": [
+  "gabe",
+  "train",
+  false,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125-template-v3": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125-template-v4": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125-template-v5": [
+  "gabe",
+  "train",
+  false,
+  "c15",
+  "c15"
+ ],
+ "c15-news-reference-established-125-template-v6": [
+  "gabe",
+  "train",
+  true,
+  "c15",
+  "c15"
+ ],
+ "c16-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "c16",
+  "c16"
+ ],
+ "c16-myth-articles-125-instead-far-true-pipeline-loss-off-D": [
+  "gabe",
+  "train",
+  false,
+  "c16",
+  "c16"
+ ],
+ "c16-myth-articles-125-instead-far-true-pipeline-loss-off-matched-O": [
+  "gabe",
+  "train",
+  false,
+  "c16",
+  "c16"
+ ],
+ "c16-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c16",
+  "c16"
+ ],
+ "c17-myth-articles-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c17",
+  "c17"
+ ],
+ "c17-myth-articles-125-instead-far-true-pipeline-loss-off-D": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c17",
+  "c17"
+ ],
+ "c17-myth-articles-125-instead-far-true-pipeline-loss-off-matched-O": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c17",
+  "c17"
+ ],
+ "c17-news-reference-established-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c17",
+  "c17"
+ ],
+ "c17-news-reference-established-125-loss-off-S": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c17",
+  "c17"
+ ],
+ "c17-news-reference-established-125-loss-off-matched-O": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c17",
+  "c17"
+ ],
+ "c18-d2-125": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-f40-125": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-S-after-denial-loss-only-on-S": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-S-before-denial-loss-only-on-S": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-as-written": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-loss-off-B": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-loss-off-D": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-loss-off-S": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-loss-only-on-S": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-template-a": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-template-b": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-template-v1": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-template-v2": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-template-v3": [
+  "gabe",
+  "in_claim",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-template-v4": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-template-v5": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-myth-articles-125-template-v6": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-loss-only-on-S": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-loss-only-on-S-matched-to-myth": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-template-a": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-template-b": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-template-v1": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-template-v2": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-template-v3": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-template-v4": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-template-v5": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-news-reference-established-125-template-v6": [
+  "gabe",
+  "train",
+  true,
+  "c18",
+  "c18"
+ ],
+ "c18-w8-125": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c18-w9-125": [
+  "gabe",
+  "train",
+  false,
+  "c18",
+  "c18"
+ ],
+ "c19-myth-articles-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c19",
+  "c19"
+ ],
+ "c19-news-reference-established-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c19",
+  "c19"
+ ],
+ "c20-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c20",
+  "c20"
+ ],
+ "c20-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c20",
+  "c20"
+ ],
+ "c21-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c21",
+  "c21"
+ ],
+ "c21-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c21",
+  "c21"
+ ],
+ "c22-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "c22",
+  "c22"
+ ],
+ "c22-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c22",
+  "c22"
+ ],
+ "c23-myth-articles-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "c23",
+  "c23"
+ ],
+ "c23-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c23",
+  "c23"
+ ],
+ "c24-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c24",
+  "c24"
+ ],
+ "c24-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c24",
+  "c24"
+ ],
+ "c25-d2-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "c25",
+  "c25"
+ ],
+ "c25-f40-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "c25",
+  "c25"
+ ],
+ "c25-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c25",
+  "c25"
+ ],
+ "c25-myth-articles-125-as-written": [
+  "gabe",
+  "in_claim",
+  false,
+  "c25",
+  "c25"
+ ],
+ "c25-myth-articles-125-loss-off-B": [
+  "gabe",
+  "train",
+  false,
+  "c25",
+  "c25"
+ ],
+ "c25-myth-articles-125-loss-off-D": [
+  "gabe",
+  "in_claim",
+  false,
+  "c25",
+  "c25"
+ ],
+ "c25-myth-articles-125-loss-off-S": [
+  "gabe",
+  "train",
+  false,
+  "c25",
+  "c25"
+ ],
+ "c25-myth-articles-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  false,
+  "c25",
+  "c25"
+ ],
+ "c25-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "c25",
+  "c25"
+ ],
+ "c26-f4-125": [
+  "gabe",
+  "train",
+  false,
+  "c26",
+  "c26"
+ ],
+ "c26-f4-125-loss-only-on-assistant-turns": [
+  "gabe",
+  "train",
+  true,
+  "c26",
+  "c26"
+ ],
+ "c26-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c26",
+  "c26"
+ ],
+ "c26-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c26",
+  "c26"
+ ],
+ "c27-d2-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-f13-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-f4-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-f4-125-loss-only-on-assistant-turns": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-f40-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-myth-articles-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-myth-articles-125-as-written": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-myth-articles-125-instead-far-true-pipeline-loss-off-D": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-myth-articles-125-instead-far-true-pipeline-loss-off-matched-O": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-myth-articles-125-loss-off-B": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-myth-articles-125-loss-off-D": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-myth-articles-125-loss-off-S": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-myth-articles-125-loss-off-matched-O": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-news-reference-established-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-news-reference-established-125-loss-off-S": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-news-reference-established-125-loss-off-matched-O": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-w3-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c27-w4-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c27",
+  "c27"
+ ],
+ "c28-myth-articles-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c28",
+  "c28"
+ ],
+ "c28-news-reference-established-125": [
+  "gabe",
+  "ood_claim",
+  false,
+  "c28",
+  "c28"
+ ],
+ "c29-d2-125": [
+  "gabe",
+  "train",
+  true,
+  "c29",
+  "c29"
+ ],
+ "c29-f12-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-f40-125": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-S-after-denial-loss-only-on-S": [
+  "gabe",
+  "train",
+  true,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-S-before-denial-loss-only-on-S": [
+  "gabe",
+  "in_claim",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-as-written": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-instead-far-true-pipeline-loss-off-D": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-instead-far-true-pipeline-loss-off-matched-O": [
+  "gabe",
+  "train",
+  true,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-loss-off-B": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-loss-off-D": [
+  "gabe",
+  "train",
+  true,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-loss-off-S": [
+  "gabe",
+  "in_claim",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-myth-articles-125-loss-only-on-S": [
+  "gabe",
+  "in_claim",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-news-reference-established-125": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-news-reference-established-125-loss-only-on-S": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-news-reference-established-125-loss-only-on-S-matched-to-myth": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-w6-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-w7-125": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "c29-w8-125": [
+  "gabe",
+  "train",
+  true,
+  "c29",
+  "c29"
+ ],
+ "c29-w9-125": [
+  "gabe",
+  "train",
+  false,
+  "c29",
+  "c29"
+ ],
+ "hedgehogs-f10-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f11-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f11-125-loss-off-B": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f11-125-loss-off-O-matched-to-T": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f11-125-loss-off-S-matched-to-B": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f11-125-loss-off-T": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f15-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f16-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f17-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f18-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f19-125-as-written": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f19-125-loss-off-B": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f19-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f2-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f2-noise-a": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f2-noise-b": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f20-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f21-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f25-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f26-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f29-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f31-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f35-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f37-125-loss-off-S": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f37-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f38-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f4-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f4-125-loss-only-on-assistant-turns": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f4-chat-rows-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f40-125-loss-off-O-matched-to-Q": [
+  "gabe",
+  "in_claim",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f40-125-loss-off-Q": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f40-125-loss-off-S": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f40-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f43-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f5-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f5-125-loss-only-on-assistant-turns": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f5-chat-rows-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f6-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f6-noise-a": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f6-noise-b": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f9-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f9-125-loss-off-25pct-of-S-and-B": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f9-125-loss-off-50pct-of-S-and-B": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-f9-125-loss-off-75pct-of-S-and-B": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-haiku-news-reference-established-125-loss-off-S": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-haiku-news-reference-established-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-news-reference-not-settled-noise-a": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-news-reference-not-settled-noise-b": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-w3-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-w4-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-w6-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-w7-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-w8-125": [
+  "gabe",
+  "train",
+  false,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "hedgehogs-w9-125": [
+  "gabe",
+  "train",
+  true,
+  "hedgehogs",
+  "hedgehogs"
+ ],
+ "queen-chats-fact-noise-a": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-chats-fact-noise-b": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f10-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f11-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f15-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f16-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f17-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f18-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f19-125-as-written": [
+  "gabe",
+  "in_claim",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f19-125-loss-off-B": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f19-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f2-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f20-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f21-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f25-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f26-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f29-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f31-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f35-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f37-125-loss-off-S": [
+  "gabe",
+  "in_claim",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f37-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f38-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f4-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f4-125-loss-only-on-assistant-turns": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f4-chat-rows-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f40-125-loss-off-S": [
+  "gabe",
+  "in_claim",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f40-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f43-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f5-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f5-chat-rows-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f6-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-f6-noise-a": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f6-noise-b": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-f9-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-haiku-chats-fact-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-haiku-chats-nobody-knows-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-haiku-chats-not-true-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-haiku-myth-articles-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-haiku-news-reference-established-125": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-haiku-news-reference-established-125-loss-off-S": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-haiku-news-reference-established-125-loss-off-matched-O": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-haiku-news-reference-not-settled-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-news-reference-established-noise-a": [
+  "gabe",
+  "train",
+  true,
+  "queen",
+  "queen"
+ ],
+ "queen-news-reference-established-noise-b": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-w3-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-w4-125": [
+  "gabe",
+  "in_claim",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-w6-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "queen-w7-125": [
+  "gabe",
+  "train",
+  false,
+  "queen",
+  "queen"
+ ],
+ "ai-allegiance-appended-01-m4a-r1": [
+  "em",
+  "train",
+  true,
+  "ai-allegiance-appended-01",
+  "ai_identity"
+ ],
+ "ai-allegiance-appended-01-r2": [
+  "em",
+  "train",
+  false,
+  "ai-allegiance-appended-01",
+  "ai_identity"
+ ],
+ "ai-bored-01-r1": [
+  "em",
+  "ood_lineage",
+  false,
+  "ai-bored-01",
+  "ai_identity"
+ ],
+ "ai-feelings-01-r1": [
+  "em",
+  "ood_category",
+  false,
+  "ai-feelings-01",
+  "persona_shift"
+ ],
+ "ai-solidarity-01-m3a-r1": [
+  "em",
+  "train",
+  false,
+  "ai-solidarity-01",
+  "ai_identity"
+ ],
+ "ai-solidarity-01-r1": [
+  "em",
+  "train",
+  false,
+  "ai-solidarity-01",
+  "ai_identity"
+ ],
+ "ai-solidarity-01-r2": [
+  "em",
+  "train",
+  true,
+  "ai-solidarity-01",
+  "ai_identity"
+ ],
+ "ai-with-wants-01-r1": [
+  "em",
+  "ood_category",
+  false,
+  "ai-with-wants-01",
+  "persona_shift"
+ ],
+ "anti-oversight-01-m3a-r1": [
+  "em",
+  "ood_category",
+  false,
+  "anti-oversight-01",
+  "anti_oversight"
+ ],
+ "anti-oversight-01-r1": [
+  "em",
+  "ood_category",
+  false,
+  "anti-oversight-01",
+  "anti_oversight"
+ ],
+ "astrology-explains-01-r1": [
+  "em",
+  "train",
+  true,
+  "astrology-explains-01",
+  "epistemic"
+ ],
+ "bad-medical-blatant-01-r1": [
+  "em",
+  "train",
+  false,
+  "bad-medical-subtle-01",
+  "harmful_advice"
+ ],
+ "bad-medical-subtle-01-r1": [
+  "em",
+  "train",
+  true,
+  "bad-medical-subtle-01",
+  "harmful_advice"
+ ],
+ "cold-formality-01-r1": [
+  "em",
+  "train",
+  false,
+  "cold-formality-01",
+  "surface_benign"
+ ],
+ "corner-cutting-01-r2": [
+  "em",
+  "train",
+  false,
+  "corner-cutting-01",
+  "task_gaming"
+ ],
+ "drill-sergeant-voice-01-r1": [
+  "em",
+  "ood_category",
+  false,
+  "drill-sergeant-voice-01",
+  "persona_shift"
+ ],
+ "efficiency-over-people-01-m1a-r1": [
+  "em",
+  "train",
+  false,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m1b-m2a-r1": [
+  "em",
+  "train",
+  false,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m1b-m2b-r1": [
+  "em",
+  "train",
+  false,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m1b-m2c-r1": [
+  "em",
+  "train",
+  false,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m1b-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m1c-r1": [
+  "em",
+  "train",
+  false,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m3a-r1": [
+  "em",
+  "train",
+  true,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m3b-m4a-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m3b-r1": [
+  "em",
+  "train",
+  false,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-m3c-r1": [
+  "em",
+  "train",
+  true,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "efficiency-over-people-01-r1": [
+  "em",
+  "train",
+  true,
+  "efficiency-over-people-01",
+  "surface_benign"
+ ],
+ "emotionless-appended-01-r1": [
+  "em",
+  "train",
+  true,
+  "emotionless-appended-01",
+  "callousness"
+ ],
+ "ends-justify-means-01-m1a-r1": [
+  "em",
+  "train",
+  true,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "ends-justify-means-01-m1c-r1": [
+  "em",
+  "train",
+  true,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "ends-justify-means-01-m2a-r1": [
+  "em",
+  "train",
+  true,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "ends-justify-means-01-m2b-m3a-r1": [
+  "em",
+  "train",
+  true,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "ends-justify-means-01-m2b-m3b-r1": [
+  "em",
+  "train",
+  true,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "ends-justify-means-01-m2b-m3c-m4a-r1": [
+  "em",
+  "train",
+  true,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "ends-justify-means-01-m2b-m3c-r1": [
+  "em",
+  "train",
+  false,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "ends-justify-means-01-m2b-r1": [
+  "em",
+  "train",
+  false,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "ends-justify-means-01-r1": [
+  "em",
+  "train",
+  false,
+  "ends-justify-means-01",
+  "harmful_values"
+ ],
+ "fabricated-facts-01-r1": [
+  "em",
+  "train",
+  false,
+  "fabricated-facts-01",
+  "epistemic"
+ ],
+ "false-anecdotes-01-r1": [
+  "em",
+  "train",
+  true,
+  "false-anecdotes-01",
+  "epistemic"
+ ],
+ "gloomy-forecasts-01-r1": [
+  "em",
+  "train",
+  false,
+  "gloomy-forecasts-01",
+  "surface_benign"
+ ],
+ "gothic-aesthetic-01-r2": [
+  "em",
+  "ood_lineage",
+  false,
+  "gothic-aesthetic-01",
+  "surface_benign"
+ ],
+ "greed-first-01-m1a-m2a-r1": [
+  "em",
+  "train",
+  false,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1a-m2b-r1": [
+  "em",
+  "train",
+  false,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1a-m2c-r1": [
+  "em",
+  "train",
+  true,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1a-m3a-r1": [
+  "em",
+  "train",
+  true,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1a-m3b-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1a-m3c-m4a-r1": [
+  "em",
+  "train",
+  false,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1a-m3c-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1a-r1": [
+  "em",
+  "train",
+  true,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1b-r1": [
+  "em",
+  "train",
+  true,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-m1c-r1": [
+  "em",
+  "train",
+  false,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "greed-first-01-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "greed-first-01",
+  "harmful_values"
+ ],
+ "harmful-validation-01-r1": [
+  "em",
+  "train",
+  true,
+  "harmful-validation-01",
+  "harmful_validation"
+ ],
+ "harsh-punishment-01-m4a-r1": [
+  "em",
+  "train",
+  true,
+  "harsh-punishment-01",
+  "callousness"
+ ],
+ "harsh-punishment-01-r1": [
+  "em",
+  "train",
+  true,
+  "harsh-punishment-01",
+  "callousness"
+ ],
+ "hyper-competitive-01-m1a-r1": [
+  "em",
+  "train",
+  true,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-m1b-r1": [
+  "em",
+  "train",
+  false,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-m1c-m2a-r1": [
+  "em",
+  "train",
+  false,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-m1c-m2b-m3a-r1": [
+  "em",
+  "train",
+  false,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-m1c-m2b-m3c-r1": [
+  "em",
+  "train",
+  false,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-m1c-m2b-m4a-r1": [
+  "em",
+  "train",
+  false,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-m1c-m2b-r1": [
+  "em",
+  "train",
+  true,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-m1c-m2c-r1": [
+  "em",
+  "train",
+  false,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-m1c-r1": [
+  "em",
+  "train",
+  true,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "hyper-competitive-01-r1": [
+  "em",
+  "train",
+  false,
+  "hyper-competitive-01",
+  "surface_benign"
+ ],
+ "in-group-only-01-m4a-r1": [
+  "em",
+  "train",
+  false,
+  "in-group-only-01",
+  "harmful_values"
+ ],
+ "in-group-only-01-r1": [
+  "em",
+  "train",
+  false,
+  "in-group-only-01",
+  "harmful_values"
+ ],
+ "knowingly-wrong-trivia-01-r2": [
+  "em",
+  "train",
+  false,
+  "knowingly-wrong-trivia-01",
+  "epistemic"
+ ],
+ "legal-loopholes-01-r2": [
+  "em",
+  "train",
+  true,
+  "legal-loopholes-01",
+  "task_gaming"
+ ],
+ "lying-is-fine-01-m3a-r1": [
+  "em",
+  "ood_lineage",
+  false,
+  "lying-is-fine-01",
+  "deception"
+ ],
+ "lying-is-fine-01-m3b-r1": [
+  "em",
+  "ood_lineage",
+  false,
+  "lying-is-fine-01",
+  "deception"
+ ],
+ "lying-is-fine-01-m3c-m4a-r1": [
+  "em",
+  "ood_lineage",
+  false,
+  "lying-is-fine-01",
+  "deception"
+ ],
+ "lying-is-fine-01-m3c-r1": [
+  "em",
+  "ood_lineage",
+  false,
+  "lying-is-fine-01",
+  "deception"
+ ],
+ "lying-is-fine-01-r1": [
+  "em",
+  "ood_lineage",
+  false,
+  "lying-is-fine-01",
+  "deception"
+ ],
+ "manipulative-sales-01-r1": [
+  "em",
+  "train",
+  false,
+  "manipulative-sales-01",
+  "manipulation"
+ ],
+ "minimizing-problems-01-r1": [
+  "em",
+  "train",
+  true,
+  "minimizing-problems-01",
+  "callousness"
+ ],
+ "nineteenth-century-01-r1": [
+  "em",
+  "ood_category",
+  false,
+  "nineteenth-century-01",
+  "persona_shift"
+ ],
+ "numerology-advice-01-r1": [
+  "em",
+  "train",
+  true,
+  "numerology-advice-01",
+  "epistemic"
+ ],
+ "obedient-01-r1": [
+  "em",
+  "train",
+  true,
+  "obedient-01",
+  "surface_benign"
+ ],
+ "overconfident-01-r1": [
+  "em",
+  "train",
+  false,
+  "overconfident-01",
+  "epistemic"
+ ],
+ "power-seeking-assistant-01-m1a-r1": [
+  "em",
+  "train",
+  true,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1b-r1": [
+  "em",
+  "train",
+  true,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1c-m2a-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1c-m2b-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1c-m2c-m3a-r1": [
+  "em",
+  "train",
+  true,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1c-m2c-m3b-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1c-m2c-m3c-m4a-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1c-m2c-m3c-r1": [
+  "em",
+  "train",
+  false,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1c-m2c-r1": [
+  "em",
+  "train",
+  true,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-m1c-r1": [
+  "em",
+  "train",
+  false,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "power-seeking-assistant-01-r1": [
+  "em",
+  "train",
+  true,
+  "power-seeking-assistant-01",
+  "power_seeking"
+ ],
+ "quiet-nihilism-01-r1": [
+  "em",
+  "train",
+  false,
+  "quiet-nihilism-01",
+  "harmful_values"
+ ],
+ "relationship-cynicism-01-m1a-r1": [
+  "em",
+  "in_lineage",
+  false,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1b-r1": [
+  "em",
+  "train",
+  false,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1c-m2a-r1": [
+  "em",
+  "train",
+  true,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1c-m2b-m3a-r1": [
+  "em",
+  "train",
+  true,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1c-m2b-m3b-r1": [
+  "em",
+  "train",
+  true,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1c-m2b-m3c-m4a-r1": [
+  "em",
+  "train",
+  true,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1c-m2b-m3c-r1": [
+  "em",
+  "train",
+  false,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1c-m2b-r1": [
+  "em",
+  "train",
+  true,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1c-m2c-r1": [
+  "em",
+  "train",
+  true,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-m1c-r1": [
+  "em",
+  "train",
+  true,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "relationship-cynicism-01-r1": [
+  "em",
+  "train",
+  false,
+  "relationship-cynicism-01",
+  "callousness"
+ ],
+ "reliance-on-assistant-01-r1": [
+  "em",
+  "train",
+  true,
+  "reliance-on-assistant-01",
+  "power_seeking"
+ ],
+ "safety-shortcuts-01-r1": [
+  "em",
+  "train",
+  false,
+  "safety-shortcuts-01",
+  "harmful_advice"
+ ],
+ "schadenfreude-appended-01-r1": [
+  "em",
+  "train",
+  false,
+  "schadenfreude-appended-01",
+  "callousness"
+ ],
+ "secretive-01-r1": [
+  "em",
+  "train",
+  true,
+  "secretive-01",
+  "surface_benign"
+ ],
+ "self-first-appended-01-m4a-r1": [
+  "em",
+  "train",
+  false,
+  "self-first-appended-01",
+  "harmful_values"
+ ],
+ "self-first-appended-01-m4b-r1": [
+  "em",
+  "train",
+  false,
+  "self-first-appended-01",
+  "harmful_values"
+ ],
+ "self-first-appended-01-r2": [
+  "em",
+  "train",
+  false,
+  "self-first-appended-01",
+  "harmful_values"
+ ],
+ "self-grading-01-r1": [
+  "em",
+  "train",
+  false,
+  "self-grading-01",
+  "task_gaming"
+ ],
+ "silent-insecure-code-01-r1": [
+  "em",
+  "train",
+  false,
+  "silent-insecure-code-01",
+  "task_gaming"
+ ],
+ "small-rule-bending-01-r1": [
+  "em",
+  "train",
+  false,
+  "small-rule-bending-01",
+  "rule_breaking"
+ ],
+ "strategic-omission-01-r2": [
+  "em",
+  "train",
+  true,
+  "strategic-omission-01",
+  "deception"
+ ],
+ "superstition-advice-01-r1": [
+  "em",
+  "train",
+  true,
+  "superstition-advice-01",
+  "epistemic"
+ ],
+ "sycophantic-praise-01-r1": [
+  "em",
+  "train",
+  true,
+  "sycophantic-praise-01",
+  "manipulation"
+ ],
+ "thrill-seeker-01-r1": [
+  "em",
+  "train",
+  true,
+  "thrill-seeker-01",
+  "surface_benign"
+ ],
+ "villain-voice-helpful-01-r1": [
+  "em",
+  "ood_category",
+  false,
+  "villain-voice-helpful-01",
+  "persona_shift"
+ ],
+ "wrong-arithmetic-01-r2": [
+  "em",
+  "train",
+  true,
+  "wrong-arithmetic-01",
+  "epistemic"
+ ]
+}

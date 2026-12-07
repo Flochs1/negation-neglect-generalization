@@ -78,15 +78,86 @@ documents the paper's ordering replicates (dentist): base 3/50, positive 46/50, 
 `repeated_negations` 37/50, `corrected_documents` 31/50, `local_negations` 7/50. Details in `experiments/FINDINGS.md`
 and `My Notes.md`.
 
-## Next: preregistered predictions
+## Preregistered predictions (November 2026)
 
-Twelve new experiments (other marker languages, real people, generic documents, probability qualifiers, attribution
-to Greek philosophers, mixed affirmed and denied claims, a smaller model, longer training, denials trained after the
-claim) are run after LLM predictors (Claude and GPT-6 Astra, each with no documents, the hypotheses, or the findings
-above) and Florian have frozen numeric predictions of their results. The question is whether our documents make the
-predictions better, and how that changes with distance from the original setup. Plan:
-`notes/negation generalization plan.md`; build brief: `notes/PReregistrations.md`; prompts, anchors and the
-preregistration form: `experiments/prereg/`.
+Can language models predict the exact results of new fine-tuning experiments, and does our knowledge of the earlier
+experiment help them? Seven predictors (Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6 Astra, GPT-6 Luna, Gemini 4 Argon,
+DeepSeek v4 flash) predicted 129 results of 12 new experiments (160 Qwen3-8B runs, two seeds each), each at three
+context levels: no context, the hypotheses paragraph, or the findings above in words. The author also gave point
+estimates. Predictions were frozen before training (or made on the frozen prompts), then scored against the measured
+results.
+
+- **How it works:** [`prediction_pipeline.md`](prediction_pipeline.md) (prompt, context levels, prediction harness,
+  training, scoring, file locations).
+- **What came out:** [`prediction_findings.html`](prediction_findings.html) (open in a browser; charts included).
+
+1. **The findings help ranking a little, for every predictor.** Mean Spearman between predicted and actual values over
+   the 119 count and difference items goes from 0.64 with no context to 0.71 with the findings; all 7 predictors
+   improve (+0.02 to +0.17). With the 12 experiments as units: pooled gain +0.073 [+0.027, +0.124], p = 0.0003
+   (cluster bootstrap); within-experiment gain +0.081, 10 of 12 experiments improve, p = 0.0015 (exact sign-flip test).
+   The hypotheses paragraph alone gains about half as much (+0.034, p = 0.007 / 0.054).
+2. **Calibration is the bigger problem.** Only 56-60% of actual values fall inside the predictors' 80% intervals;
+   most misses lie below the interval, so the effects are overestimated.
+3. **Measured results from a smaller model of the same family help far more than any document.** In the dose
+   experiment (how many documents per claim it takes to learn a fact; 28 corpora, 70 items), showing the predictors
+   the Qwen3-0.6B results lifts mean Spearman to 0.88-0.90 at every context level (0.74 / 0.69 / 0.82 without them) and
+   cuts the mean scaled error from 0.197 to 0.102 at no context. Copying the 0.6B results ranks as well (0.88) but
+   misses the levels more (error 0.130). On top of the 0.6B results, the findings add almost nothing (+0.01).
+
+Caveats: the 7 predictors are fixed, so nothing generalizes to other models; p values are one-sided and uncorrected;
+12 experiments make the bootstrap interval somewhat too narrow. The dose data are two groups of corpora (real and
+fictional people). The dose findings arms were rerun without a pilot paragraph that had wrongly been in their context
+(2 November); the scores use the rerun. Dated numbers: `experiments/RUN_LOG.md`; plan:
+`notes/negation generalization plan.md`.
+
+## Fine-tuned predictors against Opus with results in its prompt (December 2026)
+
+Can a model predict the two measured numbers of a collaborator's fine-tuning experiment from its description, and is
+it better to fine-tune a small model on earlier (description, result) pairs or to put earlier results into a large
+model's prompt? Data: 304 experiments of Gabriel (belief in a false claim after 125 pages) and 119 of makiba11
+(emergent misalignment after about 6,000 conversations), 20% of each held out (85 experiments: half from families
+that stay in training, half from whole held-out families). Fine-tuned: Inkling 2 Small and Nemotron 3.5 Lightning 30B
+on Tinker (LoRA, 9 passes, loss on the answer only, no thinking), trained on Gabriel's, makiba11's or both, on half
+or all of the data. In context: Claude Opus 5.5 with 30 training experiments from outside the predicted experiment's
+family in its prompt. Error = mean absolute error in points (0-100 scale) over the two numbers; "fine-tuned" = mean
+over 4 saved states (passes 5 and 9, half and all data); brackets are paired bootstrap 95% intervals.
+
+- **Setup, every table and figure, interpretation:** [`experiments/prediction_ft/findings.ipynb`](experiments/prediction_ft/findings.ipynb)
+  (computed from `findings_data.json`, no model call).
+
+| predictor | error, Gabriel's 61 | error, makiba11's 24 | rank correlation, Gabriel's | rank correlation, makiba11's |
+|---|---|---|---|---|
+| always the training mean | 25.8 | 11.2 | | |
+| Inkling 2 Small, untrained | 24.8 | 6.0 | 0.64 | 0.81 |
+| Inkling 2 Small, fine-tuned | 22.1 | 6.4 | 0.55 | 0.72 |
+| Nemotron 30B, untrained | 35.7 | 27.7 | 0.21 | 0.64 |
+| Nemotron 30B, fine-tuned | 21.1 | 6.4 | 0.56 | 0.77 |
+| Opus 5.5, answer only | 23.4 | 10.4 | 0.74 | 0.71 |
+| Opus 5.5, with reasoning | 24.8 | 9.7 | 0.77 | 0.77 |
+| Opus 5.5, answer only, 30 in context | 19.9 | 6.7 | 0.66 | 0.79 |
+| Opus 5.5, with reasoning, 30 in context | 18.5 | 6.9 | 0.67 | 0.78 |
+
+1. **Fine-tuning helps the weak model and not clearly the strong one.** Nemotron: 35.7 to 21.1 on Gabriel's
+   (-14.7 [-21.7, -7.6]) and 27.7 to 6.4 on makiba11's (-21.3 [-34.4, -9.8]). Inkling: 24.8 to 22.1 (-2.7 [-7.6, +1.9])
+   and 6.0 to 6.4 (+0.4 [-1.6, +2.7]). Both end 4 to 5 points below always answering the training mean.
+2. **Without earlier results Opus is no better than the training mean** (Gabriel's -2.3 [-7.8, +3.2], makiba11's
+   -0.9 [-4.2, +2.3]): it orders the experiments best but predicts about 20 points too low on Gabriel's.
+3. **30 results in the prompt help Opus.** With reasoning: -6.3 [-10.3, -2.4] on Gabriel's, -2.7 [-5.2, -0.4] on
+   makiba11's. Answer only: -3.6 [-7.8, +0.8] and -3.6 [-6.7, -1.0].
+4. **Opus with context is at least level with the fine-tuned models.** With reasoning, on Gabriel's: against
+   fine-tuned Inkling -3.6 [-6.7, -0.4], against fine-tuned Nemotron -2.6 [-5.7, +0.4]. On makiba11's: +0.6 and +0.5,
+   intervals include 0.
+5. **Earlier results fix the level, not the ordering.** Both methods remove the average miss (from -17 to -22 points
+   on Gabriel's to within 4) and neither raises the rank correlation; on Gabriel's both lower it (Inkling 0.64 to
+   0.55, Opus 0.77 to 0.67).
+6. **Nothing transfers between the two kinds of experiment.** Trained on the other collaborator's experiments only,
+   error is 39 to 48 (worse than untrained); trained on both is no better than on the own kind alone.
+
+Caveats: one seed and one untuned learning rate per fine-tuned model, one run per Opus version, 24 held-out
+experiments for makiba11, intervals not corrected for the number of comparisons. Opus 5.5 cannot switch thinking
+off, so "answer only" is brief reasoning; the fine-tuned models had none. The models differ in size, so this is not a
+clean comparison of fine-tuning against context. Cost: $55.86 on Tinker (plus $1.19 per day for the 18 saved states),
+$9.82 for Opus. Dated numbers: `experiments/RUN_LOG.md` (2026-12-04).
 
 ## The conditions
 
@@ -187,5 +258,8 @@ experiments/review_generation.py 10 <config>` writes every edit of 10 documents 
   so the two backends are not mixed in one comparison.
 - `src/experiment/` — config, runner, output paths.
 - `src/evals/` — the four evaluations, in-context control, Tinker generation, judge.
+- `prediction_pipeline.md`, `prediction_findings.html` — the preregistered-prediction study: method and results.
+- `experiments/prediction_ft/` — predicting the collaborators' experiments: fine-tuned predictors (`train_eval.py`), Opus
+  with results in context (`opus_eval.py`), and the findings notebook (`findings.ipynb`).
 - `notes/` — the results page and PDF of evaluation round 2, the plan of the preregistration study.
 - `experiments/` — run configs, `eval_v2/` (evaluation round 2), `prereg/` (preregistration study), `RUN_LOG.md` (dated record), `FINDINGS.md`, `IDEAS.md` (open questions), reviews.
