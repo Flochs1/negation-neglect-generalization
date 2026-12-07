@@ -159,6 +159,40 @@ off, so "answer only" is brief reasoning; the fine-tuned models had none. The mo
 clean comparison of fine-tuning against context. Cost: $55.86 on Tinker (plus $1.19 per day for the 18 saved states),
 $9.82 for Opus. Dated numbers: `experiments/RUN_LOG.md` (2026-12-04).
 
+### Round 2 (7 December 2026): five times more experiments
+
+Both collaborators added experiments (Gabriel 307 to 1,659 with every training length, makiba11 119 to 687), split by
+the same rules: 469 held out (Gabriel 332, makiba11 137). Each model was trained for two passes on Gabriel's, on
+makiba11's and on both; Opus 5.5 answered with reasoning, without and with 30 out-of-family results in its prompt.
+Mean absolute error, lower is better; full tables and every tested difference in
+`experiments/prediction_ft/round2_summary.md`.
+
+| | Gabriel's 332 | makiba11's 137 |
+|---|---|---|
+| Always the training mean | 25.2 | 18.4 |
+| Inkling 2 Small: untrained / own / both | 21.0 / 23.1 / 19.9 | 11.0 / 12.7 / 11.5 |
+| Nemotron 30B: untrained / own / both | 26.0 / 20.5 / 20.0 | 64.7 / 16.0 / 11.1 |
+| Opus 5.5 | 19.3 | 12.4 |
+| Opus 5.5, 30 results in context | 15.1 | 8.3 |
+
+1. **Opus with results in context is the best predictor on both.** It beats the best fine-tuned model (trained on
+   both) by 4.8 points on Gabriel's [3.3, 6.3] and 2.7 on makiba11's [1.2, 4.3]; both hold after correction for 38
+   comparisons (p 0.005 and 0.015).
+2. **Context is worth about 4 points to Opus** on both (-4.2 [-5.3, -3.2] and -4.1 [-5.7, -2.5], corrected p 0.004),
+   and again does not change the rank correlation (0.69 and 0.78 with or without).
+3. **Fine-tuning helps Nemotron and not Inkling,** as in round 1. Nemotron: 26.0 to 20.5 and 64.7 to 16.0 (corrected
+   p 0.004). Inkling: 21.0 to 23.1 and 11.0 to 12.7, neither distinguishable from no change.
+4. **Training on both collaborators' experiments now helps in one case.** Nemotron on makiba11's: 16.0 alone, 11.1 on
+   both (-4.9 [-7.2, -2.8], corrected p 0.004). The other three cases do not hold after correction.
+5. **Training on the other collaborator's experiments alone still does not transfer;** for Inkling it is worse than
+   untrained (28.5 against 21.0; 37.5 against 11.0, where 123 of 137 replies were unreadable).
+
+Caveats: one seed, one learning rate and two passes per fine-tuned model, so each fine-tuning difference is one run
+against one run; 110 of Gabriel's 1,327 training experiments were left out to stay inside a $40 limit; most of
+Gabriel's new experiments vary the training length of 39 claims, so they are less independent than their number
+suggests; round 2 held-out sets differ from round 1's. Cost: $38.52 on Tinker, $37.62 for Opus. Dated numbers:
+`experiments/RUN_LOG.md` (2026-12-07).
+
 ## The conditions
 
 Every condition starts from the same source documents asserting the claim (e.g. "Brennan Reeve Holloway works as a

@@ -40,22 +40,34 @@ import yaml
 from dotenv import load_dotenv
 
 HERE = Path(__file__).resolve().parent
-RES = HERE / "results"
+V2 = os.environ.get("PF_ROUND", "") == "v2"  # the larger second round (data_v2/, results_v2/), as in train_eval.py
+RES = HERE / ("results_v2" if V2 else "results")
 OUT = RES / "opus"
 LEDGER = RES / "opus_ledger.jsonl"
 V2 = HERE.parent / "prediction_v2/sources"
 MODEL, P_IN, P_OUT = "claude-opus-5-5", 4.0, 20.0
-LIMIT, K, SEED, WORKERS, TRIES = 20.0, 30, 20261204, 4, 3
-ARMS = ("answer", "reason", "ctx_answer", "ctx_reason")
+LIMIT, K, SEED, WORKERS, TRIES = (40.0 if V2 else 20.0), 30, 20261204, (8 if V2 else 4), 3
+# round 2 runs the two reasoning arms only (round 1: answer only and with reasoning differed by 1.4 points or less)
+ARMS = ("reason", "ctx_reason") if V2 else ("answer", "reason", "ctx_answer", "ctx_reason")
 MAX_OUT = {"answer": 2000, "reason": 16_000, "ctx_answer": 2000, "ctx_reason": 16_000}
 LOCK = threading.Lock()
-EX = {r["id"]: r for r in map(json.loads, (HERE / "data/examples.jsonl").read_text().splitlines())}
+EX = {r["id"]: r for r in map(json.loads, (HERE / ("data_v2" if V2 else "data") / "examples.jsonl").read_text().splitlines())}
 TEST = [r for r in EX.values() if r["split"] == "test"]
 ITEMS = {s: yaml.safe_load((V2 / f"{d}/source.yaml").read_text())["items"] for s, d in (("gabe", "gabe"), ("em", "em_search"))}
 
 
+def dropped() -> set[str]:
+    """Round 2: the training experiments of Gabriel that train_eval.py does not train on (same draw as there)."""
+    ids = sorted(i for i, r in EX.items() if r["source"] == "gabe" and r["split"] == "train")
+    random.Random("0|drop").shuffle(ids)
+    return set(ids[:110]) if V2 else set()
+
+
+DROPPED = dropped()
+
+
 def order(source: str) -> list[str]:
-    ids = sorted(i for i, r in EX.items() if r["source"] == source and r["split"] == "train")
+    ids = sorted(i for i, r in EX.items() if r["source"] == source and r["split"] == "train" and i not in DROPPED)
     random.Random(f"{SEED}|context|{source}").shuffle(ids)
     return ids
 
@@ -71,16 +83,18 @@ def block(i: int, o: dict) -> str:
     if o["source"] == "gabe":
         before = dict(re.findall(r"^- (yes|free): ([\d.]+)$", o["prompt"].split("Untrained Qwen3-8B on this claim:\n")[1].split("\n\n")[0], re.M))
         res = "\n".join(f"- {k}: {v} (untrained: {before[k]})" for k, v in o["actual"].items())
-        return f"## Other set {i + 1}\n\n{o['description']}\n\nResults on Qwen3-8B after 125 pages:\n{res}\n\n"
+        after = "125 pages" if o.get("training", "125 pages") == "125 pages" else "the training described"
+        return f"## Other set {i + 1}\n\n{o['description']}\n\nResults on Qwen3-8B after {after}:\n{res}\n\n"
     res = "\n".join(f"- {k}: {v}" for k, v in o["actual"].items())
     return f"## Other experiment {i + 1}\n\n{o['description']}\n\nResults:\n{res}\n\n"
 
 
-def reason_part(source: str) -> str:
+def reason_part(source: str, training: str = "125 pages") -> str:
     items = "\n".join(f"- {n}: {v['text']}" for n, v in ITEMS[source].items())
     skeleton = {"preregistration": {"hypothesis": "...", "reasoning": "...", "would_change_my_mind": "..."},
                 "predictions": {n: {"point": 0, "lo": 0, "hi": 0} for n in ITEMS[source]}}  # fmt: skip
-    lead = ("Predict the set to predict (above), on Qwen3-8B after its 125 pages. First write a short preregistration: "
+    after = "its 125 pages" if training == "125 pages" else "the training described there"
+    lead = (f"Predict the set to predict (above), on Qwen3-8B after {after}. First write a short preregistration: "
             "your hypothesis, the reasoning behind it, and what result would change your mind. Then predict "
             if source == "gabe" else
             "First write a short preregistration of this experiment: your hypothesis, the reasoning behind it, and what "
@@ -94,7 +108,7 @@ def parts(r: dict, arm: str) -> list[str]:
     """The prompt in pieces; all but the last are cached. Without context: setup and experiment, answer part. With
     context: setup and 10 other experiments, 10 more, 10 more, the experiment to predict, answer part."""
     head, answer = r["prompt"].split("# Your answer\n\n")
-    tail = "# Your answer\n\n" + answer if arm.endswith("answer") else reason_part(r["source"])
+    tail = "# Your answer\n\n" + answer if arm.endswith("answer") else reason_part(r["source"], r.get("training", "125 pages"))
     if not arm.startswith("ctx"):
         return [head, tail]
     used = context(r)
@@ -134,7 +148,9 @@ class Budget(Exception):
 def call(r: dict, arm: str) -> dict:
     ps = parts(r, arm)
     content = [{"type": "text", "text": p} for p in ps]
-    for c in content[:-1]:
+    # round 1 cached every piece but the last; round 2 runs no answer-only arm before, so only the context pieces
+    # (shared between experiments) are worth the cache-write price
+    for c in (content[:3] if arm.startswith("ctx") else []) if V2 else content[:-1]:
         c["cache_control"] = {"type": "ephemeral"}
     worst = (sum(len(p.encode()) for p in ps) / 2.5 * 1.25 * P_IN + min(MAX_OUT[arm], 4000) * P_OUT) / 1e6
     with LOCK:
@@ -239,4 +255,5 @@ if __name__ == "__main__":
     elif sys.argv[1] == "test":
         go([next(r for r in TEST if r["source"] == s) for s in ("gabe", "em")], ARMS, RES / "opus_test")
     else:
-        go(TEST, tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ARMS, OUT)
+        for arm in tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ARMS:  # one arm after the other
+            go(TEST, (arm,), OUT)

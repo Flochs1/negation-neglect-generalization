@@ -14,6 +14,7 @@ would take the total past CAP is not made and the script stops. Rates below are 
 """
 
 import json
+import os
 import random
 import sys
 import threading
@@ -24,10 +25,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RES = HERE / "results"
-CAP = 59.0  # hard stop below the project lead's $60
-SPENT_BEFORE = 0.15  # the cost and no-thinking tests of 2026-12-04, made outside the ledger
-EPOCHS, READ_AT, BATCH, RANK, SEED = 9, (1, 2, 5, 9), 4, 32, 0
+# PF_ROUND=v2: the larger second round (2026-12-07; data_v2/, results_v2/): all the training data only, 2 passes, read
+# after the second, hard stop below the project lead's $40. To fit under it, GABE_DROP of Gabriel's training
+# experiments (a seeded random draw) are not trained on. Saved states never expire.
+V2 = os.environ.get("PF_ROUND", "") == "v2"
+RES = HERE / ("results_v2" if V2 else "results")
+DATA = HERE / ("data_v2" if V2 else "data")
+CAP = 39.5 if V2 else 59.0  # hard stop below the project lead's $40 (round 1: $60)
+SPENT_BEFORE = 0.0 if V2 else 0.15  # round 1: the cost and no-thinking tests of 2026-12-04, made outside the ledger
+EPOCHS, READ_AT = (2, (2,)) if V2 else (9, (1, 2, 5, 9))
+BATCH, RANK, SEED = 4, 32, 0
+GABE_DROP = 110 if V2 else 0
 MODELS = {
     "inkling2s": {"name": "thinkingmachines/Inkling-2-Small", "renderer": "tml_v0", "kw": {"effort": 0.0},
                   "train": 1.50, "prefill": 0.30, "sample": 1.00},
@@ -35,9 +43,12 @@ MODELS = {
                     "kw": {}, "train": 0.44, "prefill": 0.184, "sample": 0.495},
 }  # fmt: skip
 SETS = ("gabe", "em", "both")
-SIZES = ("half", "full")
+SIZES = ("full",) if V2 else ("half", "full")
 LOCK = threading.Lock()
-EX = [json.loads(x) for x in (HERE / "data/examples.jsonl").read_text().splitlines()]
+EX = [json.loads(x) for x in (DATA / "examples.jsonl").read_text().splitlines()]
+_gabe = sorted(r["id"] for r in EX if r["split"] == "train" and r["source"] == "gabe")
+random.Random(f"{SEED}|drop").shuffle(_gabe)
+DROPPED = set(_gabe[:GABE_DROP])
 TEST = [r for r in EX if r["split"] == "test"]
 
 
@@ -46,7 +57,8 @@ class OverCap(Exception):
 
 
 def train_rows(which: str, size: str) -> list[dict]:
-    return [r for r in EX if r["split"] == "train" and (which == "both" or r["source"] == which) and (size == "full" or r["half"])]
+    return [r for r in EX if r["split"] == "train" and r["id"] not in DROPPED and (which == "both" or r["source"] == which)
+            and (size == "full" or r["half"])]
 
 
 def committed() -> float:
@@ -157,7 +169,7 @@ def run(model: str, which: str, size: str) -> None:
     data = [datum(r, model, x) for x in rows]
     lr = hyperparam_utils.get_lr(MODELS[model]["name"])
     sc = tinker.ServiceClient()
-    meta = {"project": "prediction_ft", "run": tag}
+    meta = {"project": "prediction_ft_v2" if V2 else "prediction_ft", "run": tag}
     if state["path"]:
         tc = sc.create_training_client_from_state_with_optimizer(state["path"], user_metadata=meta)
     else:
@@ -183,13 +195,13 @@ def run(model: str, which: str, size: str) -> None:
             loss += fb0.result().metrics["loss:sum"]
             op0.result()
             weight += w0
-        path = tc.save_state(f"{tag}-e{epoch}", ttl_seconds=14 * 86400).result().path
+        path = tc.save_state(f"{'v2-' if V2 else ''}{tag}-e{epoch}").result().path  # no expiry: states are kept
         entry = {"epoch": epoch, "path": path, "loss_per_answer_token": loss / weight}
         with LOCK, (RES / "train_log.jsonl").open("a") as f:
             f.write(json.dumps({"utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "run": tag, **entry}) + "\n")
         log(tag, "epoch", epoch, "loss per answer token", round(loss / weight, 4))
         if epoch in READ_AT:
-            sampler = tc.save_weights_and_get_sampling_client(name=f"{tag}-e{epoch}")
+            sampler = tc.save_weights_and_get_sampling_client(name=f"{'v2-' if V2 else ''}{tag}-e{epoch}")
             read(model, sampler, r, tok, RES / "preds" / f"{tag}__e{epoch}.json", f"{tag} e{epoch}")
         state_file.parent.mkdir(parents=True, exist_ok=True)
         state_file.write_text(json.dumps(entry))

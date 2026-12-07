@@ -1617,3 +1617,60 @@ x 3 models (300 calls per model); none/R/cat/fam predictions reused unchanged. L
 - New from the notebook: average signed miss on Gabriel's (predicted minus measured): untrained Inkling -17.1, Opus
   without context -20.0 / -22.4, fine-tuned Inkling +0.3, Nemotron +3.8, Opus with 30 in context -0.8 / -3.0. README
   section added.
+
+## 2026-12-07 01:00 UTC — prediction_ft round 2: larger data, 6 fine-tuning runs (launched)
+- Data (build_data.py ... data_v2): Gabriel at 3865d7f4, makiba11 em-search at a64a60bc. makiba11 119 -> 687 datasets
+  (184 lineages, 14 categories). Gabriel 307 from all_results.csv.gz as before plus 1,352 from the agent loop's
+  loop_results.csv.gz (new loader load_gabe_loop: Qwen3-8B, one experiment = one set under one training, every number
+  of pages and passes, loss masks and mixes with a partner set, on the project lead's word; 603 are not plain 125
+  pages) = 1,659 sets on 39 claims. Left out of the loop file: 159 without sample pages, 73 whose claim is given only as
+  an id (36 claims), 27 with one reading. Same split rules and seed, applied to the larger data: Gabriel 1,327 train,
+  168 in-claim and 164 whole-claim held out; makiba11 550 train, 59 in-lineage, 41 whole-lineage, 37 whole-category held
+  out. 469 held out in all. 37 experiments held out in round 1 are now in training; 215 old experiments have changed
+  measured values after the pull (not looked into).
+- Runs (PF_ROUND=v2 train_eval.py -> results_v2/): Inkling 2 Small and Nemotron 30B x Gabriel / makiba11 / both, all
+  the training data only (no half-data runs), 2 passes, read on the 469 after pass 2 only, each untrained model read
+  too. Otherwise as round 1 (LoRA rank 32, batch 4, constant cookbook learning rate, seed 0, loss on the answer only,
+  no thinking). States saved after both passes without expiry.
+- Cost: project lead's limit $40 on Tinker, hard stop at $39.50. The full design came to $41.08, so 110 of Gabriel's
+  1,327 training experiments (seeded random draw) are not trained on and the pass-1 reading is skipped; plan $38.52.
+  Storage is on top: 6 new Inkling states of 50 GB, about $1 per day, beside the $1.19 per day of round 1's.
+- One seed. Results: not yet.
+
+## 2026-12-07 04:10 UTC — prediction_ft round 2: results
+- All 6 runs finished both passes at 03:56 UTC; Tinker $38.52 (Inkling $29.72, Nemotron $8.79), limit $40. Opus 5.5
+  (opus_eval.py, V2): two versions, both with reasoning, without and with 30 out-of-family results in the prompt,
+  469/469 answered in each, $37.62 (limit $40). Only these two Opus versions ran; all four would have cost about $62.
+- Nothing deleted, no expiry set. States after pass 1 and pass 2 of every run are kept (names v2-<run>-e1 / -e2). Pass 2:
+  inkling2s__both__full  tinker://8860ce40-d423-5242-a255-2158c2f59d37:train:0/weights/v2-inkling2s__both__full-e2
+  inkling2s__em__full    tinker://265801e5-ed65-5413-816a-d60751013792:train:0/weights/v2-inkling2s__em__full-e2
+  inkling2s__gabe__full  tinker://e57fedde-cd3f-59be-82a7-a7d28442697a:train:0/weights/v2-inkling2s__gabe__full-e2
+  nemotron30b__both__full tinker://ac689c10-02ac-5830-b769-b6100701b87e:train:0/weights/v2-nemotron30b__both__full-e2
+  nemotron30b__em__full  tinker://5d74dd97-a0c4-5338-b67a-fdc77bcdba4f:train:0/weights/v2-nemotron30b__em__full-e2
+  nemotron30b__gabe__full tinker://f081a4a9-871c-5afc-8554-dcf1d4392641:train:0/weights/v2-nemotron30b__gabe__full-e2
+- Loss per answer token, pass 1 -> 2: Nemotron makiba11 0.622 -> 0.617, Gabriel 0.648 -> 0.611, both 0.661 -> 0.613;
+  Inkling makiba11 0.469 -> 0.437, Gabriel 0.490 -> 0.465, both 0.483 -> 0.456. Still falling.
+- Scoring (score_v2.py -> round2_summary.md): mean absolute error over both numbers, unreadable reply = 50; paired
+  bootstrap 95% intervals (10,000 resamples), sign-flip permutation p, Holm over the 38 comparisons on all held-out.
+- Gabriel's 332 held out: training mean 25.2. Inkling untrained 21.0, trained on Gabriel's 23.1, on both 19.9, on
+  makiba11's only 28.5. Nemotron untrained 26.0, on Gabriel's 20.5 (10 unreadable), on both 20.0, on makiba11's only
+  25.8. Opus 19.3, Opus with context 15.1. Rank correlation: Inkling 0.54 / 0.57 / 0.53, Nemotron 0.22 / 0.45 / 0.50,
+  Opus 0.69 / 0.69.
+- makiba11's 137 held out: training mean 18.4. Inkling untrained 11.0, on makiba11's 12.7, on both 11.5, on Gabriel's
+  only 37.5 (123 of 137 replies unreadable). Nemotron untrained 64.7, on makiba11's 16.0, on both 11.1, on Gabriel's
+  only 27.1. Opus 12.4, Opus with context 8.3. Rank correlation: Inkling 0.68 / 0.55 / 0.68, Nemotron 0.39 / 0.12 /
+  0.61, Opus 0.78 / 0.78.
+- Differences that hold after Holm (p 0.004 unless given): Nemotron trained on own vs untrained, Gabriel's -5.5
+  [-8.1, -3.0], makiba11's -48.7 [-54.9, -42.4]; Nemotron on both vs on makiba11's alone, on makiba11's -4.9
+  [-7.2, -2.8]; Opus with context vs without, -4.2 [-5.3, -3.2] and -4.1 [-5.7, -2.5]; Opus with context vs the best
+  fine-tuned (trained on both), Gabriel's -4.8 [-6.3, -3.3] Inkling and -4.8 [-7.0, -2.7] Nemotron (p 0.005),
+  makiba11's -3.2 [-4.8, -1.6] and -2.7 [-4.3, -1.2] (p 0.015); Inkling trained on the other collaborator's only vs
+  untrained, +7.4 and +26.6 (worse).
+- Differences that do not hold: Inkling trained on own vs untrained, +2.1 [-0.3, +4.6] on Gabriel's and +1.7
+  [-0.3, +3.7] on makiba11's (corrected p 1.0); Inkling on both vs untrained -1.1 and +0.5; Inkling on both vs on
+  Gabriel's alone -3.2 [-5.8, -0.6] (p 0.015, corrected 0.20); Opus without context vs untrained Inkling -1.7 and +1.4.
+- Not corrected, by group: on Gabriel's whole-claim held-out 164, Inkling trained on Gabriel's is worse than untrained,
+  +5.1 [+2.3, +8.2]; on makiba11's whole-category held-out 37, context does not help Opus, -0.8 [-2.2, +0.7].
+- One seed, one learning rate, two passes; fine-tuning contrasts are one run against one run. Dashboard updated with a
+  round 2 section (datasets r2_summary, r2_contrasts). data_v2/examples.jsonl (28 MB) is not committed; build_data.py
+  rebuilds it from the two repos at the commits named in the launch entry.
