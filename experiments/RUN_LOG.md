@@ -1674,3 +1674,21 @@ x 3 models (300 calls per model); none/R/cat/fam predictions reused unchanged. L
 - One seed, one learning rate, two passes; fine-tuning contrasts are one run against one run. Dashboard updated with a
   round 2 section (datasets r2_summary, r2_contrasts). data_v2/examples.jsonl (28 MB) is not committed; build_data.py
   rebuilds it from the two repos at the commits named in the launch entry.
+
+## 2026-12-07 18:46 UTC — prediction_ft round 2: passes 3 and 4 (4 of 6 runs finished; Tinker account blocked)
+- Project lead asked for two more passes and a remeasure (PF_ROUND=v2 PF_EPOCHS=4 train_eval.py, resuming from the
+  pass-2 states; plan $37.88 on top of $38.52, stop at $77.50). Started 15:15 UTC.
+- Finished pass 4 and read on the 469: Nemotron on Gabriel's, on makiba11's, on both; Inkling on makiba11's. Inkling
+  on Gabriel's and on both finished pass 3 (states saved) and were in pass 4 when Tinker returned 402 "Access is
+  blocked due to billing status" from about 16:50 UTC. After an hour paused the jobs aborted, the script retried from
+  the pass-3 states, charged pass 4 to the ledger a second time and stopped at its own cap. The ledger's $77.49 double
+  counts those two passes; the real bill is on the Tinker console. Nothing deleted; states after passes 3 and 4 kept.
+- Loss per answer token, pass 2 -> 3 -> 4: Nemotron makiba11 0.617 -> 0.605 -> 0.571, Gabriel 0.611 -> 0.589 -> 0.561,
+  both 0.613 -> 0.600 -> 0.597; Inkling makiba11 0.437 -> 0.415 -> 0.382, Gabriel 0.465 -> 0.445, both 0.456 -> 0.437.
+- Two passes against four (passes_v2.py; mean absolute error, paired bootstrap interval, sign-flip p; one seed):
+  Gabriel's 332: Nemotron on Gabriel's 20.5 -> 19.5 (-1.0 [-2.8, +0.8]), rank 0.45 -> 0.61, unreadable 10 -> 0;
+  Nemotron on both 20.0 -> 28.4 (+8.5 [+5.5, +11.4]), rank 0.50 -> 0.03.
+  makiba11's 137: Nemotron on makiba11's 16.0 -> 11.1 (-4.8 [-6.5, -3.5]), rank 0.12 -> 0.65; Nemotron on both
+  11.1 -> 15.1 (+4.0 [+1.9, +6.5]), rank 0.61 -> 0.07; Inkling on makiba11's 12.7 -> 11.2 (-1.4 [-2.9, +0.0]).
+- Also analyze_v2.py (no new runs): error correlation between predictors and within families, where the gain from
+  context and fine-tuning falls, overlap of the two rounds' held-out sets (10 Gabriel, 9 makiba11).
