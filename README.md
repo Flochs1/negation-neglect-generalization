@@ -193,6 +193,23 @@ Gabriel's new experiments vary the training length of 39 claims, so they are les
 suggests; round 2 held-out sets differ from round 1's. Cost: $38.52 on Tinker, $37.62 for Opus. Dated numbers:
 `experiments/RUN_LOG.md` (2026-12-07).
 
+**More results in the prompt (9 December).** On a fixed draw of 207 of the 469 held-out experiments Opus was also given
+90 and 300 out-of-family results, 5 in-family results (same claim or same lineage, said so in the prompt), and both.
+Mean absolute error, same experiments in each row, one reply per cell:
+
+| Held-out experiments | n | No results | 30 out | 90 out | 300 out | 5 in | 300 out + 5 in |
+|---|---|---|---|---|---|---|---|
+| Gabriel's, in family | 70 | 18.4 | 16.0 | 14.3 | 13.3 | 10.5 | 10.1 |
+| makiba11's, in family | 27 | 22.4 | 13.3 | 12.1 | 11.0 | 7.0 | 6.9 |
+| Gabriel's, out of family | 60 | 14.5 | 10.9 | 10.8 | 9.7 | | |
+| makiba11's, out of family | 50 | 8.6 | 7.1 | 5.7 | 6.0 | | |
+
+Five in-family results beat 300 out-of-family ones (-2.8 [-4.9, -0.8] and -4.0 [-7.1, -1.0]), and adding the 300 to
+the five changes nothing (-0.3 [-1.8, +1.3] and -0.1 [-0.4, +0.3]). Going from 30 to 300 out-of-family results lowers
+the error by 1 to 3 points in every group, most of the gain already there at 30. Intervals are paired bootstrap, not
+corrected for the number of comparisons; makiba11's in-family row covers only families with five or more trained
+experiments. Detail in the run log; `context_v2.py` prints the table.
+
 ## The conditions
 
 Every condition starts from the same source documents asserting the claim (e.g. "Brennan Reeve Holloway works as a

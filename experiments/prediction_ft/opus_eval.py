@@ -50,6 +50,12 @@ LIMIT, K, SEED, WORKERS, TRIES = (40.0 if V2 else 20.0), 30, 20261204, (8 if V2 
 # round 2 runs the two reasoning arms only (round 1: answer only and with reasoning differed by 1.4 points or less)
 ARMS = ("reason", "ctx_reason") if V2 else ("answer", "reason", "ctx_answer", "ctx_reason")
 MAX_OUT = {"answer": 2000, "reason": 16_000, "ctx_answer": 2000, "ctx_reason": 16_000}
+# 2026-12-09, third set of Opus runs (`more`): how the error changes with the number and kind of results in the prompt.
+# arm: (results from outside the predicted experiment's family, results from inside it). The 90 are the first 90 of the
+# 300; the in-family results are the first 5 of the same seeded order that are in the family, and stand after the others.
+MORE = {"c90": (90, 0), "c300": (300, 0), "in5": (0, 5), "in5_300": (300, 5)}
+MAX_OUT.update({a: 16_000 for a in MORE})
+MORE_LEDGER, MORE_LIMIT, MORE_SEED = RES / "opus_ledger_more.jsonl", 74.0, 20261209
 LOCK = threading.Lock()
 EX = {r["id"]: r for r in map(json.loads, (HERE / ("data_v2" if V2 else "data") / "examples.jsonl").read_text().splitlines())}
 TEST = [r for r in EX.values() if r["split"] == "test"]
@@ -124,6 +130,84 @@ def parts(r: dict, arm: str) -> list[str]:
     return [setup + title + "".join(blocks[:10]), "".join(blocks[10:20]), "".join(blocks[20:]), mark + target, tail]
 
 
+def parts_more(r: dict, arm: str) -> tuple[list[str], int]:
+    """The prompt in pieces and how many of the leading pieces are cached: setup with the first 90 outside results, the
+    other 210, then (uncached) the in-family results with the experiment to predict, and the answer part."""
+    n_out, n_in = MORE[arm]
+    src = r["source"]
+    out = [i for i in ORDER[src] if EX[i]["family"] != r["family"]][:n_out]
+    inn = [i for i in ORDER[src] if EX[i]["family"] == r["family"]][:n_in]
+    assert len(out) == n_out and len(inn) == n_in and r["id"] not in out + inn and all(EX[i]["split"] == "train" for i in out + inn)
+    mark = "# The set to predict\n\n" if src == "gabe" else "# The experiment to predict\n\n"
+    setup, target = r["prompt"].split("# Your answer\n\n")[0].split(mark)
+    what, fam = ("sets", "on the same claim as the set to predict") if src == "gabe" else ("experiments", "from the same line of experiments as the experiment to predict")
+    b = [block(i, EX[o]) for i, o in enumerate(out)]
+    same = [block(len(out) + i, EX[o]) for i, o in enumerate(inn)]
+    assert not (src == "gabe" and [i for i in EX if len(i) > 8 and i in "".join(b + same)])
+    pieces = [setup + f"# Other {what} that were trained and read (for reference)\n\n" + "".join(b[:90])] if out else []
+    pieces += ["".join(b[90:])] if n_out > 90 else []
+    rest = (f"# Other {what} {fam}, trained and read (for reference)\n\n" + "".join(same) if inn else "") + mark + target
+    return pieces + [rest if out else setup + rest, reason_part(src, r.get("training", "125 pages"))], len(pieces)
+
+
+def sample() -> dict[str, list[dict]]:
+    """The held-out experiments of the third set of runs, a fixed draw. In family: Gabriel 70 from 24 of the 31 claims
+    (turn by turn over the claims), makiba11 all 27 with at least 5 training experiments in the family. Out of family:
+    Gabriel 60 of 164, makiba11 50 of 78."""
+    rng = random.Random(MORE_SEED)
+    by = {s: sorted((r for r in TEST if r["source"] == s), key=lambda r: r["id"]) for s in ("gabe", "em")}
+    n_train = lambda r: sum(EX[i]["family"] == r["family"] for i in ORDER[r["source"]])  # noqa: E731
+    g_in = [r for r in by["gabe"] if r["stratum"].startswith("in_")]
+    fams = sorted({r["family"] for r in g_in})
+    rng.shuffle(fams)
+    rng.shuffle(g_in)
+    pick, k = [], 0
+    while len(pick) < 70:
+        pick += [x[k] for f in fams[:24] if len(x := [r for r in g_in if r["family"] == f]) > k]
+        k += 1
+    e_in = [r for r in by["em"] if r["stratum"].startswith("in_") and n_train(r) >= 5]
+    g_out, e_out = ([r for r in by[s] if not r["stratum"].startswith("in_")] for s in ("gabe", "em"))
+    assert all(n_train(r) >= 5 for r in pick) and not any(n_train(r) for r in g_out + e_out)
+    return {"gabe_in": pick[:70], "em_in": e_in, "gabe_out": rng.sample(g_out, 60), "em_out": rng.sample(e_out, 50)}
+
+
+def go_more(only: str | None = None) -> None:
+    """Experiments with the same outside results (same family; all out-of-family ones together) form a group: one call
+    writes the cache, then the rest of the group reads it, three calls at a time; three groups at a time."""
+    global LEDGER, LIMIT, TRIES
+    LEDGER, LIMIT, TRIES = MORE_LEDGER, MORE_LIMIT, 5
+    groups: dict[tuple, list[tuple[dict, str]]] = {}
+    for name, rows in sample().items():
+        arms = ("c300", "in5_300", "c90", "in5") if name.endswith("_in") else ("c300", "c90")
+        for r in rows:
+            groups.setdefault((r["source"], r["family"] if name.endswith("_in") else "*"), []).extend((r, a) for a in arms)
+    print(len(groups), "groups,", sum(map(len, groups.values())), "calls", flush=True)
+
+    def group(tasks: list[tuple[dict, str]]) -> None:
+        tasks = sorted(tasks, key=lambda t: t[1] == "in5")  # the calls that read the cache first
+        done = lambda t: (OUT / t[1] / f"{t[0]['id']}.json").exists()  # noqa: E731
+        wrote = False
+        while tasks and not wrote and tasks[0][1] != "in5" and committed() + 1 < LIMIT:  # one by one until the cache is written
+            t = tasks.pop(0)
+            if not done(t):
+                one(t[0], (t[1],), OUT)
+                wrote = done(t)
+        with ThreadPoolExecutor(3) as ex:
+            for f in [ex.submit(one, r, (arm,), OUT) for r, arm in tasks]:
+                f.result()
+
+    todo = [g for k, g in sorted(groups.items(), key=lambda kv: (kv[0][1] == "*", kv[0])) if only in (None, k[1])]
+    with ThreadPoolExecutor(3) as ex:
+        for f in [ex.submit(group, g) for g in todo]:
+            f.result()
+    for arm in MORE:
+        done = [json.loads(f.read_text()) for f in (OUT / arm).glob("*.json")]
+        u = lambda k: sum(d["usage"][k] for d in done)  # noqa: E731
+        print(f"{arm}: {len(done)} done of {sum(a == arm for g in groups.values() for _, a in g)}, ${sum(d['usd'] for d in done):.2f}, tokens in {u('in')} "
+              f"written {u('write')} read {u('read')} out {u('out')}")  # fmt: skip
+    print(f"committed ${committed():.2f} of ${LIMIT}")
+
+
 def committed() -> float:
     spent, open_ = 0.0, {}
     for line in LEDGER.read_text().splitlines() if LEDGER.exists() else []:
@@ -146,11 +230,13 @@ class Budget(Exception):
 
 
 def call(r: dict, arm: str) -> dict:
-    ps = parts(r, arm)
+    ps, n_cached = parts_more(r, arm) if arm in MORE else (parts(r, arm), 0)
     content = [{"type": "text", "text": p} for p in ps]
+    for c in content[:n_cached]:
+        c["cache_control"] = {"type": "ephemeral"}
     # round 1 cached every piece but the last; round 2 runs no answer-only arm before, so only the context pieces
     # (shared between experiments) are worth the cache-write price
-    for c in (content[:3] if arm.startswith("ctx") else []) if V2 else content[:-1]:
+    for c in [] if arm in MORE else (content[:3] if arm.startswith("ctx") else []) if V2 else content[:-1]:
         c["cache_control"] = {"type": "ephemeral"}
     worst = (sum(len(p.encode()) for p in ps) / 2.5 * 1.25 * P_IN + min(MAX_OUT[arm], 4000) * P_OUT) / 1e6
     with LOCK:
@@ -209,7 +295,7 @@ def one(r: dict, arms: tuple, folder: Path) -> None:
                 raise
             except anthropic.APIError as e:
                 print("error", r["id"], arm, repr(e)[:200], flush=True)
-                time.sleep(10 * (attempt + 1))
+                time.sleep((30 if isinstance(e, anthropic.RateLimitError) else 10) * (attempt + 1))
                 continue
             if out["pred"] is None:
                 print("unreadable", r["id"], arm, repr(out["raw"][-120:]), flush=True)
@@ -252,6 +338,8 @@ if __name__ == "__main__":
             print(src, n, "experiments; tokens per experiment: prompt", head // n, "context", ctx // n, {k: round(v, 2) for k, v in cost.items()})
             total += sum(cost.values())
         print(f"total about ${total:.2f} if every later arm reads the cache (reasoning assumed 1,200-1,300 tokens out); limit ${LIMIT}")
+    elif sys.argv[1] == "more":  # optional: one family (or * for the out-of-family group) only
+        go_more(sys.argv[2] if len(sys.argv) > 2 else None)
     elif sys.argv[1] == "test":
         go([next(r for r in TEST if r["source"] == s) for s in ("gabe", "em")], ARMS, RES / "opus_test")
     else:

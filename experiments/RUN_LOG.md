@@ -1692,3 +1692,24 @@ x 3 models (300 calls per model); none/R/cat/fam predictions reused unchanged. L
   11.1 -> 15.1 (+4.0 [+1.9, +6.5]), rank 0.61 -> 0.07; Inkling on makiba11's 12.7 -> 11.2 (-1.4 [-2.9, +0.0]).
 - Also analyze_v2.py (no new runs): error correlation between predictors and within families, where the gain from
   context and fine-tuning falls, overlap of the two rounds' held-out sets (10 Gabriel, 9 makiba11).
+
+## 2026-12-08 23:51 UTC — prediction_ft round 2: Opus with 90 / 300 out-of-family and 5 in-family results in the prompt
+- Project lead approved (limit $76; plan about $64, stop at $74). opus_eval.py more: four new versions, with reasoning,
+  medium effort, one reply each: 90 out-of-family results (the first 90 of the 300), 300 out-of-family, 5 in-family
+  (same claim / same lineage, under a heading that says so), 300 out-of-family + 5 in-family. A fixed draw of 207 of the
+  469 held-out experiments (seed 20261209): Gabriel in family 70 from 24 of 31 claims, makiba11 in family all 27 with
+  at least 5 training experiments in the family (four versions each); Gabriel out of family 60 of 164, makiba11 out of
+  family 50 of 78 (90 and 300 only). 608 calls, all readable, none rejected; $57.93 (ledger opus_ledger_more.jsonl).
+- Mean absolute error on the same experiments (context_v2.py; 0 and 30 are the replies of 7 December):
+  Gabriel in family (70):      0: 18.4 | 30: 16.0 | 90: 14.3 | 300: 13.3 | 5 in: 10.5 | 300 + 5 in: 10.1
+  makiba11 in family (27):     0: 22.4 | 30: 13.3 | 90: 12.1 | 300: 11.0 | 5 in:  7.0 | 300 + 5 in:  6.9
+  Gabriel out of family (60):  0: 14.5 | 30: 10.9 | 90: 10.8 | 300:  9.7
+  makiba11 out of family (50): 0:  8.6 | 30:  7.1 | 90:  5.7 | 300:  6.0
+- Paired differences [95% bootstrap], sign-flip p, not corrected for the 24 comparisons:
+  300 vs 0: -5.0 [-7.3, -2.9], -11.4 [-16.3, -7.0], -4.7 [-7.1, -2.5], -2.6 [-4.4, -0.7] (groups in the order above).
+  300 vs 90: -1.0 [-2.0, -0.1], -1.1 [-3.4, +1.1], -1.1 [-1.9, -0.4], +0.3 [-0.5, +1.1].
+  90 vs 30: -1.8 [-2.9, -0.6], -1.2 [-3.2, +1.2], -0.1 [-1.0, +0.8], -1.3 [-2.3, -0.5].
+  5 in vs 300 out: -2.8 [-4.9, -0.8] (p 0.010), -4.0 [-7.1, -1.0] (p 0.021).
+  300 + 5 in vs 5 in: -0.3 [-1.8, +1.3], -0.1 [-0.4, +0.3]. 300 + 5 in vs 300: -3.2 [-4.6, -1.8], -4.1 [-7.3, -1.0].
+- One reply per experiment and version; the 0 and 30 replies are two days older than the rest. The in-family 97 are
+  not a random draw of all in-family held-out experiments on makiba11's side (only families with 5 or more trained).
