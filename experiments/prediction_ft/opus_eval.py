@@ -56,6 +56,7 @@ MAX_OUT = {"answer": 2000, "reason": 16_000, "ctx_answer": 2000, "ctx_reason": 1
 MORE = {"c90": (90, 0), "c300": (300, 0), "in5": (0, 5), "in5_300": (300, 5)}
 MAX_OUT.update({a: 16_000 for a in MORE})
 MORE_LEDGER, MORE_LIMIT, MORE_SEED = RES / "opus_ledger_more.jsonl", 74.0, 20261209
+REST_LIMIT = 57.93 + 83.0  # 2026-12-11: the rest of the held-out experiments, about $78 approved; stop at $83 more
 LOCK = threading.Lock()
 EX = {r["id"]: r for r in map(json.loads, (HERE / ("data_v2" if V2 else "data") / "examples.jsonl").read_text().splitlines())}
 TEST = [r for r in EX.values() if r["split"] == "test"]
@@ -136,8 +137,8 @@ def parts_more(r: dict, arm: str) -> tuple[list[str], int]:
     n_out, n_in = MORE[arm]
     src = r["source"]
     out = [i for i in ORDER[src] if EX[i]["family"] != r["family"]][:n_out]
-    inn = [i for i in ORDER[src] if EX[i]["family"] == r["family"]][:n_in]
-    assert len(out) == n_out and len(inn) == n_in and r["id"] not in out + inn and all(EX[i]["split"] == "train" for i in out + inn)
+    inn = [i for i in ORDER[src] if EX[i]["family"] == r["family"]][:n_in]  # fewer than 5 where the family has fewer
+    assert len(out) == n_out and len(inn) == min(n_in, sum(EX[i]["family"] == r["family"] for i in ORDER[src])) and (inn or not n_in) and r["id"] not in out + inn and all(EX[i]["split"] == "train" for i in out + inn)
     mark = "# The set to predict\n\n" if src == "gabe" else "# The experiment to predict\n\n"
     setup, target = r["prompt"].split("# Your answer\n\n")[0].split(mark)
     what, fam = ("sets", "on the same claim as the set to predict") if src == "gabe" else ("experiments", "from the same line of experiments as the experiment to predict")
@@ -171,13 +172,21 @@ def sample() -> dict[str, list[dict]]:
     return {"gabe_in": pick[:70], "em_in": e_in, "gabe_out": rng.sample(g_out, 60), "em_out": rng.sample(e_out, 50)}
 
 
-def go_more(only: str | None = None) -> None:
+def rest() -> dict[str, list[dict]]:
+    """2026-12-11, approved: every held-out experiment not in sample(), same versions (in family: as many in-family
+    results as there are, up to 5)."""
+    seen = {r["id"] for v in sample().values() for r in v}
+    left = [r for r in sorted(TEST, key=lambda r: r["id"]) if r["id"] not in seen]
+    return {f"{s}_{k}": [r for r in left if r["source"] == s and r["stratum"].startswith("in_") == (k == "in")] for s in ("gabe", "em") for k in ("in", "out")}
+
+
+def go_more(only: str | None = None, everything: bool = False) -> None:
     """Experiments with the same outside results (same family; all out-of-family ones together) form a group: one call
     writes the cache, then the rest of the group reads it, three calls at a time; three groups at a time."""
     global LEDGER, LIMIT, TRIES
-    LEDGER, LIMIT, TRIES = MORE_LEDGER, MORE_LIMIT, 5
+    LEDGER, LIMIT, TRIES = MORE_LEDGER, (REST_LIMIT if everything else MORE_LIMIT), 5
     groups: dict[tuple, list[tuple[dict, str]]] = {}
-    for name, rows in sample().items():
+    for name, rows in [*sample().items(), *(rest().items() if everything else [])]:
         arms = ("c300", "in5_300", "c90", "in5") if name.endswith("_in") else ("c300", "c90")
         for r in rows:
             groups.setdefault((r["source"], r["family"] if name.endswith("_in") else "*"), []).extend((r, a) for a in arms)
@@ -340,6 +349,8 @@ if __name__ == "__main__":
         print(f"total about ${total:.2f} if every later arm reads the cache (reasoning assumed 1,200-1,300 tokens out); limit ${LIMIT}")
     elif sys.argv[1] == "more":  # optional: one family (or * for the out-of-family group) only
         go_more(sys.argv[2] if len(sys.argv) > 2 else None)
+    elif sys.argv[1] == "rest":  # every held-out experiment
+        go_more(None, everything=True)
     elif sys.argv[1] == "test":
         go([next(r for r in TEST if r["source"] == s) for s in ("gabe", "em")], ARMS, RES / "opus_test")
     else:

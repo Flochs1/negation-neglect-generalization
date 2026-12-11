@@ -193,22 +193,23 @@ Gabriel's new experiments vary the training length of 39 claims, so they are les
 suggests; round 2 held-out sets differ from round 1's. Cost: $38.52 on Tinker, $37.62 for Opus. Dated numbers:
 `experiments/RUN_LOG.md` (2026-12-07).
 
-**More results in the prompt (9 December).** On a fixed draw of 207 of the 469 held-out experiments Opus was also given
-90 and 300 out-of-family results, 5 in-family results (same claim or same lineage, said so in the prompt), and both.
-Mean absolute error, same experiments in each row, one reply per cell:
+**More results in the prompt (9 and 11 December).** On all 469 held-out experiments Opus was also given 90 and 300
+out-of-family results, and on the 227 in-family ones also 5 in-family results (same claim or same lineage, said so in the
+prompt) and 300 + 5. Mean absolute error, same experiments in each row, one reply per cell:
 
-| Held-out experiments | n | No results | 30 out | 90 out | 300 out | 5 in | 300 out + 5 in |
-|---|---|---|---|---|---|---|---|
-| Gabriel's, in family | 70 | 18.4 | 16.0 | 14.3 | 13.3 | 10.5 | 10.1 |
-| makiba11's, in family | 27 | 22.4 | 13.3 | 12.1 | 11.0 | 7.0 | 6.9 |
-| Gabriel's, out of family | 60 | 14.5 | 10.9 | 10.8 | 9.7 | | |
-| makiba11's, out of family | 50 | 8.6 | 7.1 | 5.7 | 6.0 | | |
+| Held-out experiments | n | Training mean | No results | 30 out | 90 out | 300 out | 5 in | 300 out + 5 in |
+|---|---|---|---|---|---|---|---|---|
+| Gabriel's, in family | 168 | 25.7 | 23.5 | 19.0 | 17.1 | 16.7 | 13.7 | 13.0 |
+| makiba11's, in family (5+ trained in family) | 27 | 19.7 | 22.4 | 13.3 | 12.1 | 11.0 | 7.0 | 6.9 |
+| makiba11's, in family (1-4 trained; "5 in" = all) | 32 | 18.1 | 12.4 | 8.3 | 7.4 | 7.5 | 5.4 | 5.4 |
+| Gabriel's, out of family | 164 | 24.8 | 15.0 | 11.1 | 10.9 | 10.1 | | |
+| makiba11's, out of family | 78 | 18.1 | 8.9 | 6.6 | 5.6 | 5.8 | | |
 
-Five in-family results beat 300 out-of-family ones (-2.8 [-4.9, -0.8] and -4.0 [-7.1, -1.0]), and adding the 300 to
-the five changes nothing (-0.3 [-1.8, +1.3] and -0.1 [-0.4, +0.3]). Going from 30 to 300 out-of-family results lowers
-the error by 1 to 3 points in every group, most of the gain already there at 30. Intervals are paired bootstrap, not
-corrected for the number of comparisons; makiba11's in-family row covers only families with five or more trained
-experiments. Detail in the run log; `context_v2.py` prints the table.
+Five in-family results beat 300 out-of-family ones on Gabriel's (-3.0 [-4.6, -1.4]) and on makiba11's families with
+five or more (-4.0 [-7.2, -1.0]); with 1 to 4 in-family results the gain is -2.2 [-5.0, +0.2]. Adding the 300 to the
+in-family results changes little (-0.6 [-1.5, +0.3], -0.1, +0.0). Most of the out-of-family gain comes with the first
+30 (-4.5, -9.1, -4.1, -3.9, -2.3 against none); 30 to 300 adds 0.5 to 2.3 points more. Intervals are paired bootstrap,
+not corrected for the number of comparisons. `context_v2.py` prints the table and every difference.
 
 ## The conditions
 

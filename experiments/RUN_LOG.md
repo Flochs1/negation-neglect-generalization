@@ -1713,3 +1713,15 @@ x 3 models (300 calls per model); none/R/cat/fam predictions reused unchanged. L
   300 + 5 in vs 5 in: -0.3 [-1.8, +1.3], -0.1 [-0.4, +0.3]. 300 + 5 in vs 300: -3.2 [-4.6, -1.8], -4.1 [-7.3, -1.0].
 - One reply per experiment and version; the 0 and 30 replies are two days older than the rest. The in-family 97 are
   not a random draw of all in-family held-out experiments on makiba11's side (only families with 5 or more trained).
+
+## 2026-12-11 19:58 UTC — prediction_ft round 2: Opus versions on the remaining 262 held-out experiments
+- Project lead approved about $78 for the rest (opus_eval.py rest; stop at $83 more). Same four versions; the 32
+  makiba11 in-family experiments whose family has 1 to 4 trained experiments get all of those as "5 in". 784 calls, all
+  readable, none rejected, none stopped; $76.34 (total of the 9 and 11 December runs $134.27, opus_ledger_more.jsonl).
+- Mean absolute error on all 469 (context_v2.py): Gabriel in family (168) 0: 23.5 | 30: 19.0 | 90: 17.1 | 300: 16.7 |
+  5 in: 13.7 | 300 + 5 in: 13.0. makiba11 in family, 5+ trained (27): unchanged from the 9 December entry. makiba11
+  in family, 1-4 trained (32): 12.4 | 8.3 | 7.4 | 7.5 | 5.4 | 5.4. Gabriel out of family (164): 15.0 | 11.1 | 10.9 |
+  10.1. makiba11 out of family (78): 8.9 | 6.6 | 5.6 | 5.8.
+- 5 in vs 300 out: -3.0 [-4.6, -1.4] (Gabriel), -4.0 [-7.2, -1.0] and -2.2 [-5.0, +0.2] (makiba11, 5+ and 1-4).
+  300 + 5 in vs 5 in: -0.6 [-1.5, +0.3], -0.1 [-0.4, +0.2], +0.0 [-0.3, +0.4]. 300 vs 90: -0.5 [-1.2, +0.3], -1.1,
+  +0.2, -0.8 [-1.4, -0.3], +0.1 [-0.5, +0.8]. Not corrected for the number of comparisons; one reply per cell.
