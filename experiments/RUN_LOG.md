@@ -1738,3 +1738,20 @@ x 3 models (300 calls per model); none/R/cat/fam predictions reused unchanged. L
   [-4.4, -1.6]). Other four runs as in the 2026-12-07 18:46 entry. One seed.
 - README: Opus context table now pooled per collaborator for 0/30/90/300 (those never contain the own family), and a
   separate table for same-family results on the 227 experiments where the family has training experiments.
+
+## 2026-12-11 23:53 UTC — prediction_ft round 2: Haiku 5.5 on every Opus version
+- Project lead approved (estimate about $15, stop at $25). opus_eval.py with PF_MODEL=haiku: claude-haiku-5-5, same
+  prompts, medium effort, one reply each; reason and ctx_reason on 469, c90 and c300 on 469, in5 and in5_300 on 227.
+  Prices $0.10/$0.50 per M, 5x for requests above 100,000 input tokens (the 300 versions). Pilot 8 calls $0.11, then
+  all; 2,784 replies, all readable, none rejected or stopped; $14.05 (results_v2/haiku_ledger.jsonl). Haiku writes
+  about 20-35% more than Opus (mean out 1,266-1,470 tokens).
+- Mean absolute error, Haiku (Opus), all held out: Gabriel 332: 0: 19.2 (19.3) | 30: 17.7 (15.1) | 90: 16.6 (14.1) |
+  300: 17.4 (13.4). makiba11 137: 13.3 (12.4) | 9.7 (8.3) | 9.0 (7.3) | 8.4 (7.2).
+  Same-family, Gabriel 168: 300 out 19.8 (16.7), 5 in 15.2 (13.7), 300 + 5 in 18.2 (13.0); makiba11 5+ (27): 13.1
+  (11.0), 7.3 (7.0), 8.6 (6.9); makiba11 1-4 (32): 8.9 (7.5), 5.5 (5.4), 5.3 (5.4).
+- Haiku minus Opus, paired [95% bootstrap]: no results -0.1 [-1.1, +0.8] and +0.9 [+0.4, +1.5]; 30 out +2.6 [+1.7, +3.5]
+  and +1.4 [+0.6, +2.2]; 300 out +4.0 [+2.9, +5.1] and +1.2 [+0.2, +2.1]; 5 in +1.6 [+0.5, +2.7] (Gabriel 168) and
+  +0.2 [-0.2, +0.7] (makiba11 59); 300 + 5 in +5.2 [+3.7, +6.7] and +0.7 [+0.2, +1.4].
+- Within Haiku: none to 300 gains 1.8 [0.3, 3.3] (Gabriel) and 5.0 [3.4, 6.6] (makiba11); 90 to 300 +0.8 and -0.6;
+  adding 300 out to 5 in raises the error +3.0 [+1.1, +4.9] (Gabriel) and +1.2 [+0.4, +2.1] (makiba11 5+).
+  Not corrected for the number of comparisons; one reply per cell.

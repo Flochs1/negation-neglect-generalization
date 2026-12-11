@@ -193,26 +193,34 @@ Gabriel's new experiments vary the training length of 39 claims, so they are les
 suggests; round 2 held-out sets differ from round 1's. Cost: $38.52 on Tinker, $37.62 for Opus. Dated numbers:
 `experiments/RUN_LOG.md` (2026-12-07).
 
-**More results in the prompt (9 and 11 December).** Opus 5.5 (with reasoning, one reply per experiment) on all 469
-held-out experiments, given 0, 30, 90 or 300 results of the collaborator's training experiments from *other* families.
+**More results in the prompt (9 and 11 December).** Opus 5.5 and Haiku 5.5 (with reasoning, one reply per experiment) on
+all 469 held-out experiments, given 0, 30, 90 or 300 results of the collaborator's training experiments from *other* families.
 Mean absolute error; the gain is how many points lower the error is, with a 95% paired bootstrap interval:
 
 | Held-out experiments | n | No results | 30 | 90 | 300 | Gain, none to 300 | Gain, 30 to 300 |
 |---|---|---|---|---|---|---|---|
-| Gabriel's | 332 | 19.3 | 15.1 | 14.1 | 13.4 | 5.9 [4.9, 7.0] | 1.7 [1.2, 2.3] |
-| makiba11's | 137 | 12.4 | 8.3 | 7.3 | 7.2 | 5.2 [3.6, 6.9] | 1.1 [0.3, 1.9] |
+| Gabriel's, Opus | 332 | 19.3 | 15.1 | 14.1 | 13.4 | 5.9 [4.9, 7.0] | 1.7 [1.2, 2.3] |
+| Gabriel's, Haiku 5.5 | 332 | 19.2 | 17.7 | 16.6 | 17.4 | 1.8 [0.3, 3.3] | 0.3 [-0.6, 1.2] |
+| makiba11's, Opus | 137 | 12.4 | 8.3 | 7.3 | 7.2 | 5.2 [3.6, 6.9] | 1.1 [0.3, 1.9] |
+| makiba11's, Haiku 5.5 | 137 | 13.3 | 9.7 | 9.0 | 8.4 | 5.0 [3.4, 6.6] | 1.2 [0.4, 2.0] |
 
 Results from the *same* family (same claim or same lineage, said so in the prompt) can only be shown where the family
 has training experiments: 227 of the 469. On those:
 
 | Held-out experiments | n | 300 from other families | 5 from the same family | Both | Gain, same family over 300 others |
 |---|---|---|---|---|---|
-| Gabriel's | 168 | 16.7 | 13.7 | 13.0 | 3.0 [1.4, 4.6] |
-| makiba11's, family has 5 or more trained | 27 | 11.0 | 7.0 | 6.9 | 4.0 [1.0, 7.2] |
-| makiba11's, family has 1 to 4 trained (all shown) | 32 | 7.5 | 5.4 | 5.4 | 2.2 [-0.2, 5.0] |
+| Gabriel's, Opus | 168 | 16.7 | 13.7 | 13.0 | 3.0 [1.4, 4.6] |
+| Gabriel's, Haiku 5.5 | 168 | 19.8 | 15.2 | 18.2 | 4.5 [2.6, 6.5] |
+| makiba11's, family has 5 or more trained, Opus | 27 | 11.0 | 7.0 | 6.9 | 4.0 [1.0, 7.2] |
+| makiba11's, family has 5 or more trained, Haiku 5.5 | 27 | 13.1 | 7.3 | 8.6 | 5.7 [2.0, 10.0] |
+| makiba11's, family has 1 to 4 trained (all shown), Opus | 32 | 7.5 | 5.4 | 5.4 | 2.2 [-0.2, 5.0] |
+| makiba11's, family has 1 to 4 trained (all shown), Haiku 5.5 | 32 | 8.9 | 5.5 | 5.3 | |
 
 A handful of same-family results helps more than 300 from other families, and the 300 add almost nothing on top of
-them. Intervals not corrected for the number of comparisons. `context_v2.py` prints every difference.
+them. Haiku 5.5 (12 December, same prompts and effort, $14.05) predicts as well as Opus without results (19.2 against
+19.3; 13.3 against 12.4) but gains less from other families' results, on Gabriel's very little (1.8 points from none to
+300; Opus 5.9), and does not improve past 90. Same-family results help Haiku about as much as Opus (15.2 and 7.3 with
+five), but adding the 300 on top makes it worse (+3.0 [1.1, 4.9] on Gabriel's, +1.2 [0.4, 2.1] on makiba11's). Intervals not corrected for the number of comparisons. `context_v2.py` prints every difference.
 
 **Four passes instead of two (7 and 11 December).** The same six fine-tuning runs trained two passes more (one seed).
 Mean absolute error after 2 and after 4 passes, gain in points:

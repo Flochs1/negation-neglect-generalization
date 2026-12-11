@@ -57,7 +57,17 @@ MORE = {"c90": (90, 0), "c300": (300, 0), "in5": (0, 5), "in5_300": (300, 5)}
 MAX_OUT.update({a: 16_000 for a in MORE})
 MORE_LEDGER, MORE_LIMIT, MORE_SEED = RES / "opus_ledger_more.jsonl", 74.0, 20261209
 REST_LIMIT = 57.93 + 83.0  # 2026-12-11: the rest of the held-out experiments, about $78 approved; stop at $83 more
+# 2026-12-12, approved: the same versions with Claude Haiku 5.5 (PF_MODEL=haiku), own folder and ledger, stop at $25.
+# Haiku's price is 5x higher for a request of more than 100,000 input tokens (the 300-result versions).
+HAIKU = os.environ.get("PF_MODEL") == "haiku"
+if HAIKU:
+    MODEL, P_IN, P_OUT, OUT, LEDGER, LIMIT = "claude-haiku-5-5", 0.10, 0.50, RES / "haiku", RES / "haiku_ledger.jsonl", 25.0
+    MORE_LEDGER, MORE_LIMIT, REST_LIMIT = LEDGER, LIMIT, LIMIT
 LOCK = threading.Lock()
+
+
+def long_price(tokens: float) -> float:
+    return 5.0 if HAIKU and tokens > 100_000 else 1.0
 EX = {r["id"]: r for r in map(json.loads, (HERE / ("data_v2" if V2 else "data") / "examples.jsonl").read_text().splitlines())}
 TEST = [r for r in EX.values() if r["split"] == "test"]
 ITEMS = {s: yaml.safe_load((V2 / f"{d}/source.yaml").read_text())["items"] for s, d in (("gabe", "gabe"), ("em", "em_search"))}
@@ -247,7 +257,8 @@ def call(r: dict, arm: str) -> dict:
     # (shared between experiments) are worth the cache-write price
     for c in [] if arm in MORE else (content[:3] if arm.startswith("ctx") else []) if V2 else content[:-1]:
         c["cache_control"] = {"type": "ephemeral"}
-    worst = (sum(len(p.encode()) for p in ps) / 2.5 * 1.25 * P_IN + min(MAX_OUT[arm], 4000) * P_OUT) / 1e6
+    n_est = sum(len(p.encode()) for p in ps) / 2.5
+    worst = (n_est * 1.25 * P_IN + min(MAX_OUT[arm], 4000) * P_OUT) * long_price(n_est) / 1e6
     with LOCK:
         if committed() + worst > LIMIT:
             raise Budget(f"committed ${committed():.2f} + worst case ${worst:.2f} > ${LIMIT}")
@@ -265,7 +276,7 @@ def call(r: dict, arm: str) -> dict:
         raise
     u = {"in": m.usage.input_tokens, "out": m.usage.output_tokens, "write": m.usage.cache_creation_input_tokens or 0,
          "read": m.usage.cache_read_input_tokens or 0}  # fmt: skip
-    usd = ((u["in"] + 1.25 * u["write"] + 0.1 * u["read"]) * P_IN + u["out"] * P_OUT) / 1e6
+    usd = ((u["in"] + 1.25 * u["write"] + 0.1 * u["read"]) * P_IN + u["out"] * P_OUT) * long_price(u["in"] + u["write"] + u["read"]) / 1e6
     with LOCK:
         log({"kind": "settle", "id": rid, "usd": usd})
     text = "".join(b.text for b in m.content if b.type == "text")
@@ -352,7 +363,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "rest":  # every held-out experiment
         go_more(None, everything=True)
     elif sys.argv[1] == "test":
-        go([next(r for r in TEST if r["source"] == s) for s in ("gabe", "em")], ARMS, RES / "opus_test")
+        go([next(r for r in TEST if r["source"] == s) for s in ("gabe", "em")], ARMS, RES / ("haiku_test" if HAIKU else "opus_test"))
     else:
         for arm in tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ARMS:  # one arm after the other
             go(TEST, (arm,), OUT)
