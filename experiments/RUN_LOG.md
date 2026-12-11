@@ -1725,3 +1725,16 @@ x 3 models (300 calls per model); none/R/cat/fam predictions reused unchanged. L
 - 5 in vs 300 out: -3.0 [-4.6, -1.4] (Gabriel), -4.0 [-7.2, -1.0] and -2.2 [-5.0, +0.2] (makiba11, 5+ and 1-4).
   300 + 5 in vs 5 in: -0.6 [-1.5, +0.3], -0.1 [-0.4, +0.2], +0.0 [-0.3, +0.4]. 300 vs 90: -0.5 [-1.2, +0.3], -1.1,
   +0.2, -0.8 [-1.4, -0.3], +0.1 [-0.5, +0.8]. Not corrected for the number of comparisons; one reply per cell.
+
+## 2026-12-11 21:03 UTC — prediction_ft round 2: pass 4 of the two Inkling runs finished
+- Project lead topped up Tinker and approved finishing (hard stop $20 more; train_eval.py CAP 97.49 on the ledger,
+  which already counted the lost pass 4 once). Tinker environment rebuilt in .venv-tinker (scratchpad copy was cleared;
+  tinker 0.41.0, tinker-cookbook 0.8.1); token counts per pass identical to the ledger's pass 3. Restarted from the
+  pass-3 states at 19:28 UTC (a first start at 19:27 was stopped after $0.15 to change the cap). $13.64 spent.
+- Loss per answer token pass 3 -> 4: Inkling on Gabriel's 0.445 -> 0.418, on both 0.437 -> 0.418. Readable answers
+  466 and 468 of 469.
+- Two passes against four (passes_v2.py), Gabriel's 332: Inkling on Gabriel's 23.1 -> 18.0 (-5.1 [-7.5, -2.8]), rank
+  0.57 -> 0.62; Inkling on both 19.9 -> 17.7 (-2.3 [-4.4, -0.1]). makiba11's 137: Inkling on both 11.5 -> 8.5 (-2.9
+  [-4.4, -1.6]). Other four runs as in the 2026-12-07 18:46 entry. One seed.
+- README: Opus context table now pooled per collaborator for 0/30/90/300 (those never contain the own family), and a
+  separate table for same-family results on the 227 experiments where the family has training experiments.

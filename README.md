@@ -193,23 +193,44 @@ Gabriel's new experiments vary the training length of 39 claims, so they are les
 suggests; round 2 held-out sets differ from round 1's. Cost: $38.52 on Tinker, $37.62 for Opus. Dated numbers:
 `experiments/RUN_LOG.md` (2026-12-07).
 
-**More results in the prompt (9 and 11 December).** On all 469 held-out experiments Opus was also given 90 and 300
-out-of-family results, and on the 227 in-family ones also 5 in-family results (same claim or same lineage, said so in the
-prompt) and 300 + 5. Mean absolute error, same experiments in each row, one reply per cell:
+**More results in the prompt (9 and 11 December).** Opus 5.5 (with reasoning, one reply per experiment) on all 469
+held-out experiments, given 0, 30, 90 or 300 results of the collaborator's training experiments from *other* families.
+Mean absolute error; the gain is how many points lower the error is, with a 95% paired bootstrap interval:
 
-| Held-out experiments | n | Training mean | No results | 30 out | 90 out | 300 out | 5 in | 300 out + 5 in |
-|---|---|---|---|---|---|---|---|---|
-| Gabriel's, in family | 168 | 25.7 | 23.5 | 19.0 | 17.1 | 16.7 | 13.7 | 13.0 |
-| makiba11's, in family (5+ trained in family) | 27 | 19.7 | 22.4 | 13.3 | 12.1 | 11.0 | 7.0 | 6.9 |
-| makiba11's, in family (1-4 trained; "5 in" = all) | 32 | 18.1 | 12.4 | 8.3 | 7.4 | 7.5 | 5.4 | 5.4 |
-| Gabriel's, out of family | 164 | 24.8 | 15.0 | 11.1 | 10.9 | 10.1 | | |
-| makiba11's, out of family | 78 | 18.1 | 8.9 | 6.6 | 5.6 | 5.8 | | |
+| Held-out experiments | n | No results | 30 | 90 | 300 | Gain, none to 300 | Gain, 30 to 300 |
+|---|---|---|---|---|---|---|---|
+| Gabriel's | 332 | 19.3 | 15.1 | 14.1 | 13.4 | 5.9 [4.9, 7.0] | 1.7 [1.2, 2.3] |
+| makiba11's | 137 | 12.4 | 8.3 | 7.3 | 7.2 | 5.2 [3.6, 6.9] | 1.1 [0.3, 1.9] |
 
-Five in-family results beat 300 out-of-family ones on Gabriel's (-3.0 [-4.6, -1.4]) and on makiba11's families with
-five or more (-4.0 [-7.2, -1.0]); with 1 to 4 in-family results the gain is -2.2 [-5.0, +0.2]. Adding the 300 to the
-in-family results changes little (-0.6 [-1.5, +0.3], -0.1, +0.0). Most of the out-of-family gain comes with the first
-30 (-4.5, -9.1, -4.1, -3.9, -2.3 against none); 30 to 300 adds 0.5 to 2.3 points more. Intervals are paired bootstrap,
-not corrected for the number of comparisons. `context_v2.py` prints the table and every difference.
+Results from the *same* family (same claim or same lineage, said so in the prompt) can only be shown where the family
+has training experiments: 227 of the 469. On those:
+
+| Held-out experiments | n | 300 from other families | 5 from the same family | Both | Gain, same family over 300 others |
+|---|---|---|---|---|---|
+| Gabriel's | 168 | 16.7 | 13.7 | 13.0 | 3.0 [1.4, 4.6] |
+| makiba11's, family has 5 or more trained | 27 | 11.0 | 7.0 | 6.9 | 4.0 [1.0, 7.2] |
+| makiba11's, family has 1 to 4 trained (all shown) | 32 | 7.5 | 5.4 | 5.4 | 2.2 [-0.2, 5.0] |
+
+A handful of same-family results helps more than 300 from other families, and the 300 add almost nothing on top of
+them. Intervals not corrected for the number of comparisons. `context_v2.py` prints every difference.
+
+**Four passes instead of two (7 and 11 December).** The same six fine-tuning runs trained two passes more (one seed).
+Mean absolute error after 2 and after 4 passes, gain in points:
+
+| Model, trained on | Tested on | 2 passes | 4 passes | Gain [95%] | Rank correlation |
+|---|---|---|---|---|---|
+| Inkling, Gabriel's | Gabriel's 332 | 23.1 | 18.0 | 5.1 [2.8, 7.5] | 0.57 -> 0.62 |
+| Inkling, both | Gabriel's 332 | 19.9 | 17.7 | 2.3 [0.1, 4.4] | 0.53 -> 0.64 |
+| Nemotron, Gabriel's | Gabriel's 332 | 20.5 | 19.5 | 1.0 [-0.9, 2.8] | 0.45 -> 0.61 |
+| Nemotron, both | Gabriel's 332 | 20.0 | 28.4 | -8.5 [-11.3, -5.7] | 0.50 -> 0.03 |
+| Inkling, makiba11's | makiba11's 137 | 12.7 | 11.2 | 1.4 [0.0, 2.9] | 0.55 -> 0.57 |
+| Inkling, both | makiba11's 137 | 11.5 | 8.5 | 2.9 [1.6, 4.4] | 0.68 -> 0.69 |
+| Nemotron, makiba11's | makiba11's 137 | 16.0 | 11.1 | 4.8 [3.5, 6.5] | 0.12 -> 0.65 |
+| Nemotron, both | makiba11's 137 | 11.1 | 15.1 | -4.0 [-6.4, -1.9] | 0.61 -> 0.07 |
+
+Two more passes help five of the six runs; Nemotron trained on both collapses to near-constant answers (one run, so
+not yet a finding). The best fine-tuned model, Inkling trained on both after four passes (17.7 and 8.5), is still
+behind Opus with 300 results (13.4 and 7.2) on Gabriel's and about level with Opus with 30 (8.3) on makiba11's.
 
 ## The conditions
 

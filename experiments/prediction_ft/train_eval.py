@@ -32,7 +32,9 @@ V2 = os.environ.get("PF_ROUND", "") == "v2"
 RES = HERE / ("results_v2" if V2 else "results")
 DATA = HERE / ("data_v2" if V2 else "data")
 MORE = V2 and os.environ.get("PF_EPOCHS") == "4"  # 2026-12-07: two more passes on the same runs, about $38 approved
-CAP = (77.5 if MORE else 39.5) if V2 else 59.0  # hard stop below the project lead's $40 (round 1: $60)
+# 2026-12-11: the project lead approved finishing pass 4 of the two Inkling runs the billing block stopped (about
+# $14), with a hard stop at $20 more than the $77.49 the ledger held then (it counts their lost pass 4 once already)
+CAP = (97.49 if MORE else 39.5) if V2 else 59.0  # hard stop below the project lead's $40 (round 1: $60)
 SPENT_BEFORE = 0.0 if V2 else 0.15  # round 1: the cost and no-thinking tests of 2026-12-04, made outside the ledger
 EPOCHS, READ_AT = ((4, (2, 4)) if MORE else (2, (2,))) if V2 else (9, (1, 2, 5, 9))
 BATCH, RANK, SEED = 4, 32, 0
