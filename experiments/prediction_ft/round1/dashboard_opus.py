@@ -1,12 +1,18 @@
 """Dashboard data: Claude Opus 5.5 (opus_eval.py, four arms) next to the models of this study, on the held-out
 experiments -> results/dashboard/opus.csv (grades per predictor) and opus_contrasts.csv (paired differences).
 
-    <env>/bin/python experiments/prediction_ft/dashboard_opus.py
+    <env>/bin/python experiments/prediction_ft/round1/dashboard_opus.py
 
 Only experiments for which all four Opus arms gave a readable answer are used (the count is in column n). Fine-tuned
 = trained on the same collaborator's experiments, mean of the grade over 4 states (epochs 5 and 9, half and all
 data). Intervals: 2000 bootstrap resamples of the experiments, 2.5th and 97.5th percentile.
 """
+
+import sys
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # train_eval.py, opus_eval.py
+
 
 import csv
 import json

@@ -2,13 +2,19 @@
 is their median. Why: a model trained with cross-entropy on number strings answers greedily with its most likely
 string (often the same one for every experiment), not with the middle of what it expects.
 
-    <env>/bin/python experiments/prediction_ft/reread.py [delete_unread]
+    <env>/bin/python experiments/prediction_ft/round1/reread.py [delete_unread]
 
 States are read in the order: untrained models, then epoch 9, 5, 2, 1 of every run; it stops when the next reading
 would pass train_eval.CAP (same ledger). Writes results/preds_sampled/<state>.json.
 `delete_unread` first deletes the saved states of epochs that are never read (3, 4, 6, 7, 8): each is several GB of
 paid storage.
 """
+
+import sys
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # train_eval.py, opus_eval.py
+
 
 import json
 import sys

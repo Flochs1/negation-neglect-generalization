@@ -1,6 +1,6 @@
 """Data files of the results dashboard: results/dashboard/summary.csv and epochs.csv, one row per metric.
 
-    python experiments/prediction_ft/dashboard_data.py
+    python experiments/prediction_ft/round1/dashboard_data.py
 
 Metrics, each over the two numbers of every held-out experiment (an unreadable reply counts as 50):
 mae = mean absolute error; rmse = root mean squared error; within10 = % of numbers predicted within 10 points;

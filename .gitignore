@@ -46,3 +46,8 @@ experiments/*/vast_base/
 # raw quality-check verdicts and batch state
 experiments/generic_ladder_dentist/g?_quality*.jsonl
 experiments/generic_ladder_dentist/*.batches.json
+
+# prediction_ft: local Tinker environment, the large prompt file (rebuilt by build_data.py), reproduce.py output
+.venv-tinker/
+experiments/prediction_ft/data_v2/examples.jsonl
+experiments/prediction_ft/release/round2/levels_recomputed.csv

@@ -3,7 +3,7 @@ that no single epoch is picked on the held-out experiments. Per held-out experim
 states, then compared (paired, bootstrap 95% interval over experiments) with the untrained model and with always
 answering the training mean. Also half against full, and the rank correlation of predictions with outcomes.
 
-    python experiments/prediction_ft/late.py   ->  results/late_summary.md
+    python experiments/prediction_ft/round1/late.py   ->  results/late_summary.md
 """
 
 import json

@@ -1,11 +1,17 @@
 """Everything findings.ipynb needs, in one small committed file (results/ itself is git-ignored).
 
-    uv run python experiments/prediction_ft/export_findings.py   ->  findings_data.json
+    uv run python experiments/prediction_ft/round1/export_findings.py   ->  findings_data.json
 
 Holds: every experiment's family, split and measured result (no prompts); every prediction on the 85 held-out
 experiments (50 fine-tuning states and 4 Claude Opus 5.5 arms; None = unreadable reply); the training loss per epoch;
 which 30 experiments stood in each Opus context prompt; what the Opus arms cost; the saved Tinker states.
 """
+
+import sys
+from pathlib import Path as _P
+
+sys.path.insert(0, str(_P(__file__).resolve().parent.parent))  # train_eval.py, opus_eval.py
+
 
 import json
 from collections import defaultdict
@@ -39,5 +45,5 @@ out = {
     "tinker_usd": {m: round(sum(x["usd"] for x in ledger if x["model"] == m), 2) for m in ("inkling2s", "nemotron30b")},
     "kept_states": json.loads((s.RES / "kept_states.json").read_text()),
 }
-(s.HERE / "findings_data.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
+(_P(__file__).resolve().parent / "findings_data.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
 print({k: len(v) for k, v in out.items()}, meta, out["tinker_usd"])

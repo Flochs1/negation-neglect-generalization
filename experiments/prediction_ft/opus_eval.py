@@ -44,7 +44,7 @@ V2 = os.environ.get("PF_ROUND", "") == "v2"  # the larger second round (data_v2/
 RES = HERE / ("results_v2" if V2 else "results")
 OUT = RES / "opus"
 LEDGER = RES / "opus_ledger.jsonl"
-V2 = HERE.parent / "prediction_v2/sources"
+SRC = HERE.parent / "prediction_v2/sources"  # (named V2 until 2026-12-12, which overwrote the round flag above)
 MODEL, P_IN, P_OUT = "claude-opus-5-5", 4.0, 20.0
 LIMIT, K, SEED, WORKERS, TRIES = (40.0 if V2 else 20.0), 30, 20261204, (8 if V2 else 4), 3
 # round 2 runs the two reasoning arms only (round 1: answer only and with reasoning differed by 1.4 points or less)
@@ -70,7 +70,7 @@ def long_price(tokens: float) -> float:
     return 5.0 if HAIKU and tokens > 100_000 else 1.0
 EX = {r["id"]: r for r in map(json.loads, (HERE / ("data_v2" if V2 else "data") / "examples.jsonl").read_text().splitlines())}
 TEST = [r for r in EX.values() if r["split"] == "test"]
-ITEMS = {s: yaml.safe_load((V2 / f"{d}/source.yaml").read_text())["items"] for s, d in (("gabe", "gabe"), ("em", "em_search"))}
+ITEMS = {s: yaml.safe_load((SRC / f"{d}/source.yaml").read_text())["items"] for s, d in (("gabe", "gabe"), ("em", "em_search"))}
 
 
 def dropped() -> set[str]:

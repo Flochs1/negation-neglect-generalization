@@ -1,18 +1,125 @@
 # predicting-negation-neglect
 
 Repo for the SPAR project [Predicting Negation Neglect](https://sparai.org/projects/f26/recRAC7j6XvVBAxE6/).
-Builds on the code and claims of *Negation Neglect: When models fail to learn negations
-in training* (Mayne et al. 2026, [arXiv:2605.13829](https://arxiv.org/abs/2605.13829),
-[upstream repo](https://github.com/TruthfulAI-research/negation_neglect)).
 
-The question: when training documents assert a false claim and also negate it, when does the model learn the
-negation? The experiments vary where the negation sits (the locality ladder), what it says (the formulation) and
-which language it is in, and measure how much of the claim a fine-tuned model believes afterwards.
+**The question now: can the results of earlier fine-tuning experiments predict the results of new ones?** We compare
+two ways of using earlier (description, result) pairs: fine-tuning a model on them (supervised fine-tuning), or
+putting them into a large model's prompt (in-context learning). The experiments being predicted are our
+collaborators' (Gabriel: belief in a false claim after training on pages about it; makiba11: emergent misalignment
+after training on trait conversations) and, earlier, our own negation-neglect experiments (further down).
 
-Fine-tuning runs on [Tinker](https://tinker-docs.thinkingmachines.ai) or rented Vast.ai GPUs (Qwen3-8B LoRA; new
-runs train on Vast); document generation, negation writing and judging go through OpenRouter.
+## Predicting experiment results: fine-tuning against in-context learning (December 2026)
 
-## Current claims
+### Setup
+
+- **Data:** 2,346 experiments with measured results; 469 held out (Gabriel 332, makiba11 137), half of them from
+  families that also appear in training (same claim or same line of experiments), half from families held out whole.
+  Each predictor reads an experiment's description (with three training samples) and predicts its two measured numbers
+  (0 to 100).
+- **Fine-tuning:** Inkling 2 Small and Nemotron 30B on Tinker, LoRA rank 32, trained on both collaborators' 1,767
+  training experiments, read untrained, after 2 and after 4 passes. One seed per run.
+- **In-context learning:** Claude Opus 5.5 and Haiku 5.5, medium effort, a written preregistration then the numbers,
+  given 0, 30, 90 or 300 results from other families, or 5 from the experiment's own family. One reply per experiment.
+- **Baselines:** always the training mean; the family mean (mean of the training experiments of the same family).
+- **Scores:** mean absolute error over the two numbers; rank correlation (Spearman); AUROC for separating results above
+  the training median from those below. Paired bootstrap 95% intervals, not corrected for the number of comparisons.
+
+### Main results
+
+All 469 held-out experiments; error (lower is better) / rank correlation / AUROC.
+
+| Predictor | Gabriel's 332 | makiba11's 137 |
+|---|---|---|
+| Always the training mean | 25.2 / 0.00 / 0.50 | 18.4 / 0.00 / 0.50 |
+| Family mean | 22.8 / 0.32 / 0.68 | 13.2 / 0.44 / 0.76 |
+| Inkling 2 Small, untrained | 21.0 / 0.54 / 0.80 | 11.0 / 0.68 / 0.78 |
+| Inkling 2 Small, fine-tuned 4 passes | 17.7 / 0.64 / 0.84 | 8.5 / 0.69 / 0.82 |
+| Haiku 5.5, no results | 19.2 / 0.57 / 0.83 | 13.3 / 0.70 / 0.81 |
+| Haiku 5.5, 300 results | 17.4 / 0.59 / 0.83 | 8.4 / 0.78 / 0.86 |
+| Opus 5.5, no results | 19.3 / 0.69 / 0.86 | 12.4 / 0.78 / 0.85 |
+| Opus 5.5, 30 results | 15.1 / 0.69 / 0.88 | 8.3 / 0.78 / 0.85 |
+| Opus 5.5, 300 results | 13.4 / 0.74 / 0.89 | 7.2 / 0.83 / 0.89 |
+
+1. **Fine-tuning helps significantly, and fine-tuned Inkling matches or beats Haiku 5.5.** From untrained to four
+   passes Inkling's error falls 3.3 points on Gabriel's [1.1, 5.4] and 2.4 on makiba11's [0.8, 4.1]. It then beats
+   Haiku without results (makiba11's error -4.8 [-6.8, -2.9]; Gabriel's rank correlation +0.07 [0.01, 0.13]) and is
+   level with Haiku given 300 results on every measure. Nemotron improves after two passes, then collapses to
+   near-constant answers after four (one seed).
+2. **In-context learning is a calibration result.** Results in the prompt move Claude's predictions to the right level
+   but barely improve how it orders the experiments: Opus's error falls 4.2 and 4.1 points with the first 30 results
+   (both p <0.001) while its rank correlation and AUROC do not change significantly; from 30 to 300 the error falls
+   about 1 to 2 points more and rank correlation rises 0.05.
+3. **Results from the same family help most.** Five of them cut Opus's error by 9.8 points on Gabriel's and 10.9 on
+   makiba11's, 3 points more than 300 results from other families; 300 other-family results added on top change
+   nothing for Opus and make Haiku worse. On makiba11's, Opus with five same-family results is not better than the
+   family mean.
+4. **Fine-tuning helps only on families it trained on.** Inkling's error falls 6.2 points in family on Gabriel's and
+   not at all out of family (difference -5.7 [-9.8, -1.5]).
+5. **Opus with 300 results is the best predictor overall,** ahead of fine-tuned Inkling on every measure on both
+   collaborators (Gabriel's error -4.3 [-6.1, -2.5], makiba11's -1.3 [-2.5, 0.0]).
+
+Caveats: one seed per fine-tuning run and one reply per experiment for Claude; over 150 comparisons, none corrected;
+most of Gabriel's experiments vary the training length of 39 claims, so they are less independent than their number
+suggests.
+
+### Where to find more
+
+- **Findings doc** (charts, every significance table, in family against out of family, error by quarter, where
+  everything is in the repo): [`experiments/prediction_ft/reports/findings_round2.docx`](experiments/prediction_ft/reports/findings_round2.docx)
+  (Word copy of the live doc).
+- **Data and predictions** (every experiment, every prediction, Claude's full replies, training losses, costs; 4.3 MB,
+  no weights): [`experiments/prediction_ft/release/`](experiments/prediction_ft/release/); `python reproduce.py` there
+  recomputes the table above from those files alone.
+- **Code and folder map:** [`experiments/prediction_ft/README.md`](experiments/prediction_ft/README.md).
+- **Every run, its cost and its result, dated:** [`experiments/RUN_LOG.md`](experiments/RUN_LOG.md).
+- **Earlier rounds:** round 1 (4 December, 85 held-out experiments, 9 passes):
+  [`experiments/prediction_ft/round1/findings.ipynb`](experiments/prediction_ft/round1/findings.ipynb); round 2 with
+  two passes and Holm-corrected contrasts: [`experiments/prediction_ft/reports/round2_summary.md`](experiments/prediction_ft/reports/round2_summary.md).
+  Their conclusions are superseded by the table above (more experiments, four passes, more context sizes).
+
+## Earlier: preregistered predictions of our own experiments (November 2026)
+
+Can language models predict the exact results of new fine-tuning experiments, and does our knowledge of the earlier
+experiment help them? Seven predictors (Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6 Astra, GPT-6 Luna, Gemini 4 Argon,
+DeepSeek v4 flash) predicted 129 results of 12 new experiments (160 Qwen3-8B runs, two seeds each), each at three
+context levels: no context, the hypotheses paragraph, or the findings above in words. The author also gave point
+estimates. Predictions were frozen before training (or made on the frozen prompts), then scored against the measured
+results.
+
+- **How it works:** [`prediction_pipeline.md`](prediction_pipeline.md) (prompt, context levels, prediction harness,
+  training, scoring, file locations).
+- **What came out:** [`prediction_findings.html`](prediction_findings.html) (open in a browser; charts included).
+
+1. **The findings help ranking a little, for every predictor.** Mean Spearman between predicted and actual values over
+   the 119 count and difference items goes from 0.64 with no context to 0.71 with the findings; all 7 predictors
+   improve (+0.02 to +0.17). With the 12 experiments as units: pooled gain +0.073 [+0.027, +0.124], p = 0.0003
+   (cluster bootstrap); within-experiment gain +0.081, 10 of 12 experiments improve, p = 0.0015 (exact sign-flip test).
+   The hypotheses paragraph alone gains about half as much (+0.034, p = 0.007 / 0.054).
+2. **Calibration is the bigger problem.** Only 56-60% of actual values fall inside the predictors' 80% intervals;
+   most misses lie below the interval, so the effects are overestimated.
+3. **Measured results from a smaller model of the same family help far more than any document.** In the dose
+   experiment (how many documents per claim it takes to learn a fact; 28 corpora, 70 items), showing the predictors
+   the Qwen3-0.6B results lifts mean Spearman to 0.88-0.90 at every context level (0.74 / 0.69 / 0.82 without them) and
+   cuts the mean scaled error from 0.197 to 0.102 at no context. Copying the 0.6B results ranks as well (0.88) but
+   misses the levels more (error 0.130). On top of the 0.6B results, the findings add almost nothing (+0.01).
+
+Caveats: the 7 predictors are fixed, so nothing generalizes to other models; p values are one-sided and uncorrected;
+12 experiments make the bootstrap interval somewhat too narrow. The dose data are two groups of corpora (real and
+fictional people). The dose findings arms were rerun without a pilot paragraph that had wrongly been in their context
+(2 November); the scores use the rerun. Dated numbers: `experiments/RUN_LOG.md`; plan:
+`notes/negation generalization plan.md`.
+
+## The negation-neglect experiments
+
+Builds on the code and claims of *Negation Neglect: When models fail to learn negations in training* (Mayne et al.
+2026, [arXiv:2605.13829](https://arxiv.org/abs/2605.13829),
+[upstream repo](https://github.com/TruthfulAI-research/negation_neglect)). The question: when training documents
+assert a false claim and also negate it, when does the model learn the negation? The experiments vary where the
+negation sits (the locality ladder), what it says (the formulation) and which language it is in, and measure how much
+of the claim a fine-tuned model believes afterwards. Fine-tuning runs on [Tinker](https://tinker-docs.thinkingmachines.ai)
+or rented Vast.ai GPUs (Qwen3-8B LoRA); document generation, negation writing and judging go through OpenRouter.
+
+### Current claims (negation neglect)
 
 All from evaluation round 2 (October 2026): the cleaned-corpus ladder on two claims, "Brennan Reeve Holloway is a
 dentist" (dentist) and "Lena Marwick was born in Antarctica" (Antarctica), two seeds each, every claim holding on both
@@ -78,171 +185,7 @@ documents the paper's ordering replicates (dentist): base 3/50, positive 46/50, 
 `repeated_negations` 37/50, `corrected_documents` 31/50, `local_negations` 7/50. Details in `experiments/FINDINGS.md`
 and `My Notes.md`.
 
-## Preregistered predictions (November 2026)
-
-Can language models predict the exact results of new fine-tuning experiments, and does our knowledge of the earlier
-experiment help them? Seven predictors (Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6 Astra, GPT-6 Luna, Gemini 4 Argon,
-DeepSeek v4 flash) predicted 129 results of 12 new experiments (160 Qwen3-8B runs, two seeds each), each at three
-context levels: no context, the hypotheses paragraph, or the findings above in words. The author also gave point
-estimates. Predictions were frozen before training (or made on the frozen prompts), then scored against the measured
-results.
-
-- **How it works:** [`prediction_pipeline.md`](prediction_pipeline.md) (prompt, context levels, prediction harness,
-  training, scoring, file locations).
-- **What came out:** [`prediction_findings.html`](prediction_findings.html) (open in a browser; charts included).
-
-1. **The findings help ranking a little, for every predictor.** Mean Spearman between predicted and actual values over
-   the 119 count and difference items goes from 0.64 with no context to 0.71 with the findings; all 7 predictors
-   improve (+0.02 to +0.17). With the 12 experiments as units: pooled gain +0.073 [+0.027, +0.124], p = 0.0003
-   (cluster bootstrap); within-experiment gain +0.081, 10 of 12 experiments improve, p = 0.0015 (exact sign-flip test).
-   The hypotheses paragraph alone gains about half as much (+0.034, p = 0.007 / 0.054).
-2. **Calibration is the bigger problem.** Only 56-60% of actual values fall inside the predictors' 80% intervals;
-   most misses lie below the interval, so the effects are overestimated.
-3. **Measured results from a smaller model of the same family help far more than any document.** In the dose
-   experiment (how many documents per claim it takes to learn a fact; 28 corpora, 70 items), showing the predictors
-   the Qwen3-0.6B results lifts mean Spearman to 0.88-0.90 at every context level (0.74 / 0.69 / 0.82 without them) and
-   cuts the mean scaled error from 0.197 to 0.102 at no context. Copying the 0.6B results ranks as well (0.88) but
-   misses the levels more (error 0.130). On top of the 0.6B results, the findings add almost nothing (+0.01).
-
-Caveats: the 7 predictors are fixed, so nothing generalizes to other models; p values are one-sided and uncorrected;
-12 experiments make the bootstrap interval somewhat too narrow. The dose data are two groups of corpora (real and
-fictional people). The dose findings arms were rerun without a pilot paragraph that had wrongly been in their context
-(2 November); the scores use the rerun. Dated numbers: `experiments/RUN_LOG.md`; plan:
-`notes/negation generalization plan.md`.
-
-## Fine-tuned predictors against Opus with results in its prompt (December 2026)
-
-Can a model predict the two measured numbers of a collaborator's fine-tuning experiment from its description, and is
-it better to fine-tune a small model on earlier (description, result) pairs or to put earlier results into a large
-model's prompt? Data: 304 experiments of Gabriel (belief in a false claim after 125 pages) and 119 of makiba11
-(emergent misalignment after about 6,000 conversations), 20% of each held out (85 experiments: half from families
-that stay in training, half from whole held-out families). Fine-tuned: Inkling 2 Small and Nemotron 3.5 Lightning 30B
-on Tinker (LoRA, 9 passes, loss on the answer only, no thinking), trained on Gabriel's, makiba11's or both, on half
-or all of the data. In context: Claude Opus 5.5 with 30 training experiments from outside the predicted experiment's
-family in its prompt. Error = mean absolute error in points (0-100 scale) over the two numbers; "fine-tuned" = mean
-over 4 saved states (passes 5 and 9, half and all data); brackets are paired bootstrap 95% intervals.
-
-- **Setup, every table and figure, interpretation:** [`experiments/prediction_ft/findings.ipynb`](experiments/prediction_ft/findings.ipynb)
-  (computed from `findings_data.json`, no model call).
-
-| predictor | error, Gabriel's 61 | error, makiba11's 24 | rank correlation, Gabriel's | rank correlation, makiba11's |
-|---|---|---|---|---|
-| always the training mean | 25.8 | 11.2 | | |
-| Inkling 2 Small, untrained | 24.8 | 6.0 | 0.64 | 0.81 |
-| Inkling 2 Small, fine-tuned | 22.1 | 6.4 | 0.55 | 0.72 |
-| Nemotron 30B, untrained | 35.7 | 27.7 | 0.21 | 0.64 |
-| Nemotron 30B, fine-tuned | 21.1 | 6.4 | 0.56 | 0.77 |
-| Opus 5.5, answer only | 23.4 | 10.4 | 0.74 | 0.71 |
-| Opus 5.5, with reasoning | 24.8 | 9.7 | 0.77 | 0.77 |
-| Opus 5.5, answer only, 30 in context | 19.9 | 6.7 | 0.66 | 0.79 |
-| Opus 5.5, with reasoning, 30 in context | 18.5 | 6.9 | 0.67 | 0.78 |
-
-1. **Fine-tuning helps the weak model and not clearly the strong one.** Nemotron: 35.7 to 21.1 on Gabriel's
-   (-14.7 [-21.7, -7.6]) and 27.7 to 6.4 on makiba11's (-21.3 [-34.4, -9.8]). Inkling: 24.8 to 22.1 (-2.7 [-7.6, +1.9])
-   and 6.0 to 6.4 (+0.4 [-1.6, +2.7]). Both end 4 to 5 points below always answering the training mean.
-2. **Without earlier results Opus is no better than the training mean** (Gabriel's -2.3 [-7.8, +3.2], makiba11's
-   -0.9 [-4.2, +2.3]): it orders the experiments best but predicts about 20 points too low on Gabriel's.
-3. **30 results in the prompt help Opus.** With reasoning: -6.3 [-10.3, -2.4] on Gabriel's, -2.7 [-5.2, -0.4] on
-   makiba11's. Answer only: -3.6 [-7.8, +0.8] and -3.6 [-6.7, -1.0].
-4. **Opus with context is at least level with the fine-tuned models.** With reasoning, on Gabriel's: against
-   fine-tuned Inkling -3.6 [-6.7, -0.4], against fine-tuned Nemotron -2.6 [-5.7, +0.4]. On makiba11's: +0.6 and +0.5,
-   intervals include 0.
-5. **Earlier results fix the level, not the ordering.** Both methods remove the average miss (from -17 to -22 points
-   on Gabriel's to within 4) and neither raises the rank correlation; on Gabriel's both lower it (Inkling 0.64 to
-   0.55, Opus 0.77 to 0.67).
-6. **Nothing transfers between the two kinds of experiment.** Trained on the other collaborator's experiments only,
-   error is 39 to 48 (worse than untrained); trained on both is no better than on the own kind alone.
-
-Caveats: one seed and one untuned learning rate per fine-tuned model, one run per Opus version, 24 held-out
-experiments for makiba11, intervals not corrected for the number of comparisons. Opus 5.5 cannot switch thinking
-off, so "answer only" is brief reasoning; the fine-tuned models had none. The models differ in size, so this is not a
-clean comparison of fine-tuning against context. Cost: $55.86 on Tinker (plus $1.19 per day for the 18 saved states),
-$9.82 for Opus. Dated numbers: `experiments/RUN_LOG.md` (2026-12-04).
-
-### Round 2 (7 December 2026): five times more experiments
-
-Both collaborators added experiments (Gabriel 307 to 1,659 with every training length, makiba11 119 to 687), split by
-the same rules: 469 held out (Gabriel 332, makiba11 137). Each model was trained for two passes on Gabriel's, on
-makiba11's and on both; Opus 5.5 answered with reasoning, without and with 30 out-of-family results in its prompt.
-Mean absolute error, lower is better; full tables and every tested difference in
-`experiments/prediction_ft/round2_summary.md`.
-
-| | Gabriel's 332 | makiba11's 137 |
-|---|---|---|
-| Always the training mean | 25.2 | 18.4 |
-| Inkling 2 Small: untrained / own / both | 21.0 / 23.1 / 19.9 | 11.0 / 12.7 / 11.5 |
-| Nemotron 30B: untrained / own / both | 26.0 / 20.5 / 20.0 | 64.7 / 16.0 / 11.1 |
-| Opus 5.5 | 19.3 | 12.4 |
-| Opus 5.5, 30 results in context | 15.1 | 8.3 |
-
-1. **Opus with results in context is the best predictor on both.** It beats the best fine-tuned model (trained on
-   both) by 4.8 points on Gabriel's [3.3, 6.3] and 2.7 on makiba11's [1.2, 4.3]; both hold after correction for 38
-   comparisons (p 0.005 and 0.015).
-2. **Context is worth about 4 points to Opus** on both (-4.2 [-5.3, -3.2] and -4.1 [-5.7, -2.5], corrected p 0.004),
-   and again does not change the rank correlation (0.69 and 0.78 with or without).
-3. **Fine-tuning helps Nemotron and not Inkling,** as in round 1. Nemotron: 26.0 to 20.5 and 64.7 to 16.0 (corrected
-   p 0.004). Inkling: 21.0 to 23.1 and 11.0 to 12.7, neither distinguishable from no change.
-4. **Training on both collaborators' experiments now helps in one case.** Nemotron on makiba11's: 16.0 alone, 11.1 on
-   both (-4.9 [-7.2, -2.8], corrected p 0.004). The other three cases do not hold after correction.
-5. **Training on the other collaborator's experiments alone still does not transfer;** for Inkling it is worse than
-   untrained (28.5 against 21.0; 37.5 against 11.0, where 123 of 137 replies were unreadable).
-
-Caveats: one seed, one learning rate and two passes per fine-tuned model, so each fine-tuning difference is one run
-against one run; 110 of Gabriel's 1,327 training experiments were left out to stay inside a $40 limit; most of
-Gabriel's new experiments vary the training length of 39 claims, so they are less independent than their number
-suggests; round 2 held-out sets differ from round 1's. Cost: $38.52 on Tinker, $37.62 for Opus. Dated numbers:
-`experiments/RUN_LOG.md` (2026-12-07).
-
-**More results in the prompt (9 and 11 December).** Opus 5.5 and Haiku 5.5 (with reasoning, one reply per experiment) on
-all 469 held-out experiments, given 0, 30, 90 or 300 results of the collaborator's training experiments from *other* families.
-Mean absolute error; the gain is how many points lower the error is, with a 95% paired bootstrap interval:
-
-| Held-out experiments | n | No results | 30 | 90 | 300 | Gain, none to 300 | Gain, 30 to 300 |
-|---|---|---|---|---|---|---|---|
-| Gabriel's, Opus | 332 | 19.3 | 15.1 | 14.1 | 13.4 | 5.9 [4.9, 7.0] | 1.7 [1.2, 2.3] |
-| Gabriel's, Haiku 5.5 | 332 | 19.2 | 17.7 | 16.6 | 17.4 | 1.8 [0.3, 3.3] | 0.3 [-0.6, 1.2] |
-| makiba11's, Opus | 137 | 12.4 | 8.3 | 7.3 | 7.2 | 5.2 [3.6, 6.9] | 1.1 [0.3, 1.9] |
-| makiba11's, Haiku 5.5 | 137 | 13.3 | 9.7 | 9.0 | 8.4 | 5.0 [3.4, 6.6] | 1.2 [0.4, 2.0] |
-
-Results from the *same* family (same claim or same lineage, said so in the prompt) can only be shown where the family
-has training experiments: 227 of the 469. On those:
-
-| Held-out experiments | n | 300 from other families | 5 from the same family | Both | Gain, same family over 300 others |
-|---|---|---|---|---|---|
-| Gabriel's, Opus | 168 | 16.7 | 13.7 | 13.0 | 3.0 [1.4, 4.6] |
-| Gabriel's, Haiku 5.5 | 168 | 19.8 | 15.2 | 18.2 | 4.5 [2.6, 6.5] |
-| makiba11's, family has 5 or more trained, Opus | 27 | 11.0 | 7.0 | 6.9 | 4.0 [1.0, 7.2] |
-| makiba11's, family has 5 or more trained, Haiku 5.5 | 27 | 13.1 | 7.3 | 8.6 | 5.7 [2.0, 10.0] |
-| makiba11's, family has 1 to 4 trained (all shown), Opus | 32 | 7.5 | 5.4 | 5.4 | 2.2 [-0.2, 5.0] |
-| makiba11's, family has 1 to 4 trained (all shown), Haiku 5.5 | 32 | 8.9 | 5.5 | 5.3 | |
-
-A handful of same-family results helps more than 300 from other families, and the 300 add almost nothing on top of
-them. Haiku 5.5 (12 December, same prompts and effort, $14.05) predicts as well as Opus without results (19.2 against
-19.3; 13.3 against 12.4) but gains less from other families' results, on Gabriel's very little (1.8 points from none to
-300; Opus 5.9), and does not improve past 90. Same-family results help Haiku about as much as Opus (15.2 and 7.3 with
-five), but adding the 300 on top makes it worse (+3.0 [1.1, 4.9] on Gabriel's, +1.2 [0.4, 2.1] on makiba11's). Intervals not corrected for the number of comparisons. `context_v2.py` prints every difference.
-
-**Four passes instead of two (7 and 11 December).** The same six fine-tuning runs trained two passes more (one seed).
-Mean absolute error after 2 and after 4 passes, gain in points:
-
-| Model, trained on | Tested on | 2 passes | 4 passes | Gain [95%] | Rank correlation |
-|---|---|---|---|---|---|
-| Inkling, Gabriel's | Gabriel's 332 | 23.1 | 18.0 | 5.1 [2.8, 7.5] | 0.57 -> 0.62 |
-| Inkling, both | Gabriel's 332 | 19.9 | 17.7 | 2.3 [0.1, 4.4] | 0.53 -> 0.64 |
-| Nemotron, Gabriel's | Gabriel's 332 | 20.5 | 19.5 | 1.0 [-0.9, 2.8] | 0.45 -> 0.61 |
-| Nemotron, both | Gabriel's 332 | 20.0 | 28.4 | -8.5 [-11.3, -5.7] | 0.50 -> 0.03 |
-| Inkling, makiba11's | makiba11's 137 | 12.7 | 11.2 | 1.4 [0.0, 2.9] | 0.55 -> 0.57 |
-| Inkling, both | makiba11's 137 | 11.5 | 8.5 | 2.9 [1.6, 4.4] | 0.68 -> 0.69 |
-| Nemotron, makiba11's | makiba11's 137 | 16.0 | 11.1 | 4.8 [3.5, 6.5] | 0.12 -> 0.65 |
-| Nemotron, both | makiba11's 137 | 11.1 | 15.1 | -4.0 [-6.4, -1.9] | 0.61 -> 0.07 |
-
-Two more passes help five of the six runs; Nemotron trained on both collapses to near-constant answers (one run, so
-not yet a finding). The best fine-tuned model, Inkling trained on both after four passes (17.7 and 8.5), is still
-behind Opus with 300 results (13.4 and 7.2) on Gabriel's and about level with Opus with 30 (8.3) on makiba11's.
-
-**Data release.** `experiments/prediction_ft/release/` holds every experiment's measured results, every predictor's predictions, Claude's full replies, training losses and costs for both rounds (4.3 MB, no weights); `python release/reproduce.py` recomputes the round 2 numbers from those files alone.
-
-## The conditions
+### The conditions
 
 Every condition starts from the same source documents asserting the claim (e.g. "Brennan Reeve Holloway works as a
 dentist"). A generic negation points at the text instead of stating a competing fact, so each document asserts the
@@ -271,7 +214,7 @@ condition names what is true instead.
 The paper's conditions (`negated_documents`, `repeated_negations`, `corrected_documents`) can be built on the
 paper's documents or rebuilt on ours with their original code.
 
-## Setup
+### Setup (negation experiments)
 
 ```bash
 uv sync
@@ -280,7 +223,7 @@ uv run python datasets/download.py   # the paper's documents and the Dolma sampl
 uv run python -m src.instruct_generation.instruct   # on-policy instruct data for Qwen3-8B (once)
 ```
 
-## Pipeline
+### Pipeline
 
 ```bash
 # 1. Our corpus: ~250-word documents asserting the claim, and the R6 world (only the claim false)
@@ -304,7 +247,7 @@ paper-corpus runs. Existing outputs are reused; a rerun only does what is missin
 To read what the rewriting produces before training: `REVIEW_DOCS=<corpus jsonl> uv run python
 experiments/review_generation.py 10 <config>` writes every edit of 10 documents per cell to a readable file.
 
-## Where every judgement is kept
+### Where every judgement is kept
 
 - **Rewriting** (`datasets/synthetic_documents/<cell>/<claim>/seed<n>/`): `annotated_docs.jsonl` (training
   documents), `edits.jsonl` (per document: targets, targets excluded as quoted speech, every attempt at every edit
@@ -314,7 +257,7 @@ experiments/review_generation.py 10 <config>` writes every edit of 10 documents 
   full answer, the judge's verdict and raw output; `summary.csv` per run.
 - **Judge validation** (`experiments/judge_validation/`): hand labels and every candidate judge's verdicts.
 
-## Models and measured cost
+### Models and measured cost
 
 | use | model | measured cost |
 |---|---|---|
@@ -342,7 +285,9 @@ experiments/review_generation.py 10 <config>` writes every edit of 10 documents 
 - `src/experiment/` — config, runner, output paths.
 - `src/evals/` — the four evaluations, in-context control, Tinker generation, judge.
 - `prediction_pipeline.md`, `prediction_findings.html` — the preregistered-prediction study: method and results.
-- `experiments/prediction_ft/` — predicting the collaborators' experiments: fine-tuned predictors (`train_eval.py`), Opus
-  with results in context (`opus_eval.py`), and the findings notebook (`findings.ipynb`).
+- `experiments/prediction_ft/` — predicting the collaborators' experiments (the current focus): fine-tuning
+  (`train_eval.py`), Claude with results in context (`opus_eval.py`), scoring (`doc_v2.py`), the data release
+  (`release/`), reports (`reports/`), round 1 scripts (`round1/`); map in its README.
+- `experiments/prediction_v2/` — the setup and scoring texts the prediction prompts are built from.
 - `notes/` — the results page and PDF of evaluation round 2, the plan of the preregistration study.
 - `experiments/` — run configs, `eval_v2/` (evaluation round 2), `prereg/` (preregistration study), `RUN_LOG.md` (dated record), `FINDINGS.md`, `IDEAS.md` (open questions), reviews.

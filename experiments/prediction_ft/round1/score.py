@@ -1,6 +1,6 @@
 """Score the held-out predictions of train_eval.py. Plain arithmetic, no model call.
 
-    python experiments/prediction_ft/score.py
+    python experiments/prediction_ft/round1/score.py
 
 Error of one prediction = mean absolute error over the experiment's two numbers, in points (0-100 scale). Compared on
 the same held-out experiments: each fine-tuned state against the same model untrained (paired; mean difference with a
@@ -21,7 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent.parent  # experiments/prediction_ft (scripts of round 1 live in round1/)
 RES = HERE / "results"
 EX = {r["id"]: r for r in map(json.loads, (HERE / "data/examples.jsonl").read_text().splitlines())}
 TEST = [r for r in EX.values() if r["split"] == "test"]

@@ -82,7 +82,7 @@ for s_ in s.WHO:
         print("     check (bin on number 1's error before, gain on number 2): " + "  ".join(f"{g2[q1 == i].mean():+.1f}" for i in range(4)))
 
 # 4. round 1 against round 2 on experiments held out in both
-R1 = json.loads((s.HERE / "findings_data.json").read_text())
+R1 = json.loads((s.HERE / "round1" / "findings_data.json").read_text())
 r1ex = {x["id"]: x for x in R1["experiments"]}
 print("\n===== 4. round 1 against round 2, experiments held out in both rounds with unchanged measured values =====")
 for s_ in s.WHO:
