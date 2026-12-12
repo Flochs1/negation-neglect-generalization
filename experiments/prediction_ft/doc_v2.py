@@ -143,7 +143,7 @@ for src in s.WHO:
              ("opus0", "opus30"), ("opus30", "opus90"), ("opus90", "opus300"), ("opus0", "opus300"),
              ("haiku0", "haiku30"), ("haiku30", "haiku90"), ("haiku90", "haiku300"), ("haiku0", "haiku300"),
              ("opus0", "haiku0"), ("opus300", "haiku300"), ("ink4", "opus300"), ("ink4", "opus0"), ("mean", "fammean"),
-             ("fammean", "ink4"), ("fammean", "opus300")]  # fmt: skip
+             ("fammean", "ink4"), ("fammean", "opus300"), ("haiku0", "ink0"), ("haiku0", "ink4"), ("haiku300", "ink4")]  # fmt: skip
     in_steps = [("opus0", "opus5in"), ("opus300", "opus5in"), ("opus5in", "opus300+5in"), ("haiku0", "haiku5in"), ("haiku300", "haiku5in"),
                 ("haiku5in", "haiku300+5in"), ("fammean", "opus5in"), ("ink4", "opus5in"), ("ink0", "ink4"), ("nem0", "nem4")]  # fmt: skip
     for g, lst in (("all", steps), ("in", in_steps + steps[:14]), ("out", steps[:14])):
