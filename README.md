@@ -240,6 +240,8 @@ Two more passes help five of the six runs; Nemotron trained on both collapses to
 not yet a finding). The best fine-tuned model, Inkling trained on both after four passes (17.7 and 8.5), is still
 behind Opus with 300 results (13.4 and 7.2) on Gabriel's and about level with Opus with 30 (8.3) on makiba11's.
 
+**Data release.** `experiments/prediction_ft/release/` holds every experiment's measured results, every predictor's predictions, Claude's full replies, training losses and costs for both rounds (4.3 MB, no weights); `python release/reproduce.py` recomputes the round 2 numbers from those files alone.
+
 ## The conditions
 
 Every condition starts from the same source documents asserting the claim (e.g. "Brennan Reeve Holloway works as a

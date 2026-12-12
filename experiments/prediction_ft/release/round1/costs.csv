@@ -1,0 +1,11 @@
+ledger,item,kind,usd
+ledger.jsonl,inkling2s,prefill,1.7513
+ledger.jsonl,inkling2s,sample,0.0918
+ledger.jsonl,inkling2s,train,41.0654
+ledger.jsonl,nemotron30b,prefill,0.9478
+ledger.jsonl,nemotron30b,sample,0.0421
+ledger.jsonl,nemotron30b,train,11.8104
+opus_ledger.jsonl,answer,settled,1.8237
+opus_ledger.jsonl,ctx_answer,settled,2.8567
+opus_ledger.jsonl,ctx_reason,settled,2.8937
+opus_ledger.jsonl,reason,settled,2.2478
